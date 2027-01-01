@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,88 +7,112 @@
 
     <title>Mi niña hermosa ❤️</title>
 
-    <link rel="stylesheet" href="style.css?v=6">
+    <link rel="stylesheet" href="style.css?v=7">
 </head>
 
 <body>
 
-    <main class="container">
+<main class="container">
 
-        <header class="header">
-            <div class="brand">✦ NEW YEAR <span>2027</span></div>
+    <header class="header">
+        <div class="brand">✦ NEW YEAR <span>2027</span></div>
 
-            <div class="status">
-                <span class="status-dot"></span>
-                UNA SORPRESA ESPECIAL
+        <div class="status">
+            <span class="status-dot"></span>
+            UNA SORPRESA ESPECIAL
+        </div>
+    </header>
+
+    <section class="introduction">
+        <p>✧ UNA NOCHE PARA RECORDAR ✧</p>
+        <h1>New Year Rocket <span>Launch</span></h1>
+        <h3>Hay deseos que merecen llegar hasta las estrellas.</h3>
+    </section>
+
+    <section class="launch-scene" id="launchScene">
+
+        <div class="stars"></div>
+        <div class="moon"></div>
+        <div class="shooting-star"></div>
+        <div class="sky-cloud cloud-one"></div>
+        <div class="sky-cloud cloud-two"></div>
+        <div class="constellation">✦ · · ✦ · · ✧</div>
+
+        <!-- CIUDAD CON MÁS EDIFICIOS -->
+        <div class="city">
+            <i></i><i></i><i></i><i></i><i></i><i></i>
+            <i></i><i></i><i></i><i></i><i></i><i></i>
+            <i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+
+        <div class="launch-platform"></div>
+
+        <!-- CAJA DECORATIVA IZQUIERDA -->
+        <div class="decor-crate crate-left" aria-hidden="true">
+            <span class="crate-label">FUEGOS</span>
+            <span class="mini-rocket mini-one"></span>
+            <span class="mini-rocket mini-two"></span>
+            <span class="mini-rocket mini-three"></span>
+            <span class="crate-spark spark-one">✦</span>
+            <span class="crate-spark spark-two">✧</span>
+            <span class="ribbon"></span>
+        </div>
+
+        <!-- CAJA DECORATIVA DERECHA -->
+        <div class="decor-crate crate-right" aria-hidden="true">
+            <span class="crate-label">CELEBRACIÓN</span>
+            <span class="mini-rocket mini-one"></span>
+            <span class="mini-rocket mini-two"></span>
+            <span class="mini-rocket mini-three"></span>
+            <span class="crate-spark spark-one">✦</span>
+            <span class="crate-spark spark-two">✧</span>
+            <span class="ribbon"></span>
+        </div>
+
+        <!-- ÚNICO COHETE FUNCIONAL -->
+        <button
+            type="button"
+            class="rocket-stage"
+            id="rocketButton"
+            aria-label="Tocar cohete para comenzar la sorpresa">
+
+            <div class="rocket-smoke"></div>
+
+            <div class="rocket">
+                <div class="rocket-nose"></div>
+                <div class="rocket-body"></div>
+                <div class="rocket-window"></div>
+                <div class="rocket-fin left"></div>
+                <div class="rocket-fin right"></div>
+                <div class="rocket-flame"></div>
             </div>
-        </header>
+        </button>
 
-        <section class="introduction">
-            <p>✧ UNA NOCHE PARA RECORDAR ✧</p>
+        <!-- PARTICULAS -->
+        <canvas id="particleCanvas"></canvas>
 
-            <h1>New Year Rocket <span>Launch</span></h1>
+        <div class="scene-status" id="sceneStatus">
+            🚀 TOCA EL COHETE PARA COMENZAR
+        </div>
 
-            <h3>Hay deseos que merecen llegar hasta las estrellas.</h3>
-        </section>
+    </section>
 
-        <section class="launch-scene" id="launchScene">
+    <!-- TU PROPIA CANCIÓN -->
+    <audio
+        id="backgroundMusic"
+        src="musica.mp3"
+        autoplay
+        preload="auto"
+        loop>
+    </audio>
 
-            <div class="stars"></div>
-            <div class="moon"></div>
-            <div class="shooting-star"></div>
+    <footer>
+        HECHO CON AMOR PARA MI NIÑA HERMOSA ❤️
+    </footer>
 
-            <div class="city">
-                <i></i><i></i><i></i><i></i><i></i>
-                <i></i><i></i><i></i><i></i><i></i>
-            </div>
+</main>
 
-            <div class="launch-platform"></div>
-
-            <!-- COHETE CLICABLE -->
-            <button
-                type="button"
-                class="rocket-stage"
-                id="rocketButton"
-                aria-label="Iniciar la sorpresa tocando el cohete">
-
-                <div class="rocket-smoke"></div>
-
-                <div class="rocket">
-                    <div class="rocket-nose"></div>
-                    <div class="rocket-body"></div>
-                    <div class="rocket-window"></div>
-                    <div class="rocket-fin left"></div>
-                    <div class="rocket-fin right"></div>
-                    <div class="rocket-flame"></div>
-                </div>
-
-            </button>
-
-            <!-- LIENZO DE PARTÍCULAS -->
-            <canvas id="particleCanvas"></canvas>
-
-            <div class="scene-status" id="sceneStatus">
-                🚀 TOCA EL COHETE PARA COMENZAR
-            </div>
-
-        </section>
-
-        <!-- TU CANCIÓN -->
-        <audio
-            id="backgroundMusic"
-            src="musica.mp3"
-            autoplay
-            preload="auto"
-            loop>
-        </audio>
-
-        <footer>
-            HECHO CON AMOR PARA MI NIÑA HERMOSA ❤️
-        </footer>
-
-    </main>
-
-    <script src="script.js?v=6"></script>
+<script src="script.js?v=7"></script>
 
 </body>
 </html>

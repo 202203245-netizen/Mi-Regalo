@@ -16,12 +16,9 @@ body {
     color: white;
     font-family: 'DM Sans', sans-serif;
 
-    background: radial-gradient(
-        ellipse at 50% 0%,
-        #192b46,
-        #0b1425 48%,
-        #050912
-    );
+    background:
+        radial-gradient(ellipse at 50% 0%,
+        #192b46, #0b1425 48%, #050912);
 }
 
 .container {
@@ -62,8 +59,8 @@ body {
 .status-dot {
     width: 7px;
     height: 7px;
-    background: var(--gold);
     border-radius: 50%;
+    background: var(--gold);
     box-shadow: 0 0 12px var(--gold);
 }
 
@@ -104,16 +101,16 @@ body {
     width: 100%;
     height: 740px;
     overflow: hidden;
+    isolation: isolate;
 
     border: 1px solid #ffffff20;
     border-radius: 16px;
 
-    background: linear-gradient(
-        180deg,
-        #091426 0%,
-        #142943 65%,
-        #26394b 100%
-    );
+    background:
+        radial-gradient(ellipse at 50% 60%,
+            #1c3550 0%, transparent 57%),
+        linear-gradient(180deg,
+            #091426 0%, #142943 65%, #26394b 100%);
 
     box-shadow:
         0 25px 80px #0009,
@@ -125,6 +122,7 @@ body {
 .stars {
     position: absolute;
     inset: 0;
+    z-index: 0;
 
     background-image:
         radial-gradient(1px 1px at 10% 15%, white, transparent),
@@ -145,40 +143,73 @@ body {
     position: absolute;
     top: 10%;
     right: 13%;
-    width: 42px;
-    height: 42px;
+    z-index: 1;
+
+    width: 43px;
+    height: 43px;
     border-radius: 50%;
+
     background: #fff0c6;
     box-shadow: 0 0 40px #ffe6a766;
+}
+
+/* DETALLES DEL CIELO */
+
+.sky-cloud {
+    position: absolute;
+    z-index: 1;
+    width: 170px;
+    height: 35px;
+    border-radius: 50%;
+    background: #9aacc51a;
+    filter: blur(13px);
+}
+
+.cloud-one {
+    top: 32%;
+    left: 9%;
+}
+
+.cloud-two {
+    top: 49%;
+    right: 8%;
+    transform: scale(1.2);
+}
+
+.constellation {
+    position: absolute;
+    z-index: 1;
+    top: 19%;
+    left: 13%;
+    color: #f5d995;
+    opacity: .65;
+    font-size: 13px;
+    letter-spacing: 10px;
 }
 
 /* ESTRELLA FUGAZ */
 
 .shooting-star {
     position: absolute;
+    z-index: 1;
     width: 100px;
     height: 2px;
     top: 28%;
     right: 20%;
     transform: rotate(-35deg);
-
-    background: linear-gradient(
-        90deg,
-        transparent,
-        #fff0c0
-    );
-
+    background: linear-gradient(90deg, transparent, #fff0c0);
     opacity: 0;
 }
 
 .launch-scene.launching .shooting-star {
-    animation: shooting 1.3s ease-out;
+    animation: shooting 1.2s ease-out;
 }
 
 /* CIUDAD */
 
 .city {
     position: absolute;
+    z-index: 2;
     bottom: 0;
     left: 0;
     right: 0;
@@ -189,7 +220,7 @@ body {
     display: flex;
     align-items: flex-end;
     justify-content: space-around;
-    padding: 0 2%;
+    padding: 0 1%;
 }
 
 .city::after {
@@ -200,37 +231,28 @@ body {
     height: 5px;
 
     background: linear-gradient(
-        90deg,
-        #af884b,
-        #f5d28b,
-        #987344
+        90deg, #af884b, #f5d28b, #987344
     );
 }
 
 .city i {
     position: relative;
-    width: 7%;
-    height: 43px;
+    display: block;
+    width: 4.9%;
+    height: 45px;
     background: #111f2e;
     border: 1px solid #34404e;
 }
 
-.city i:nth-child(2n) {
-    height: 67px;
-}
-
-.city i:nth-child(3n) {
-    height: 52px;
-}
-
-.city i:nth-child(4n) {
-    height: 33px;
-}
+.city i:nth-child(3n) { height: 65px; }
+.city i:nth-child(4n) { height: 34px; }
+.city i:nth-child(5n) { height: 55px; }
+.city i:nth-child(7n) { height: 73px; }
 
 .city i::after {
     content: "";
     position: absolute;
-    inset: 9px 5px;
+    inset: 8px 4px;
 
     background: repeating-linear-gradient(
         0deg,
@@ -243,7 +265,7 @@ body {
 
 .launch-platform {
     position: absolute;
-    z-index: 2;
+    z-index: 3;
     bottom: 5px;
     left: 50%;
     transform: translateX(-50%);
@@ -256,14 +278,135 @@ body {
     box-shadow: 0 0 30px 14px #f7b84a66;
 }
 
-/* COHETE */
+/* CAJAS DE FUEGOS ARTIFICIALES */
+
+.decor-crate {
+    position: absolute;
+    z-index: 4;
+    bottom: 75px;
+
+    width: 140px;
+    height: 85px;
+
+    overflow: hidden;
+    pointer-events: none;
+
+    border: 1px solid #b88c4d;
+    border-radius: 6px 6px 3px 3px;
+
+    background:
+        linear-gradient(145deg, #29394a, #111e2d);
+
+    box-shadow:
+        0 0 20px #eabf6540,
+        inset 0 0 15px #0007;
+}
+
+.decor-crate::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 8px;
+    background: linear-gradient(90deg, #a9793c, #f4d58c, #a9793c);
+}
+
+.crate-left {
+    left: 4%;
+    transform: rotate(-2deg);
+}
+
+.crate-right {
+    right: 4%;
+    transform: rotate(2deg);
+}
+
+.crate-label {
+    position: absolute;
+    bottom: 5px;
+    left: 0;
+    right: 0;
+    z-index: 3;
+
+    text-align: center;
+    font-size: 7px;
+    letter-spacing: 2px;
+    color: #e5c27c;
+}
+
+.mini-rocket {
+    position: absolute;
+    bottom: 24px;
+
+    width: 13px;
+    height: 31px;
+
+    border-radius: 50% 50% 25% 25%;
+    border: 1px solid #fff0be;
+
+    background: linear-gradient(
+        90deg, #aebccc, #fff, #aebccc
+    );
+}
+
+.mini-rocket::before {
+    content: "";
+    position: absolute;
+    top: -9px;
+    left: 0;
+
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-bottom: 11px solid #efc36e;
+}
+
+.mini-rocket::after {
+    content: "";
+    position: absolute;
+    bottom: -8px;
+    left: 4px;
+
+    width: 4px;
+    height: 10px;
+    border-radius: 50%;
+
+    background: #ffb343;
+}
+
+.mini-one { left: 27px; }
+.mini-two { left: 62px; transform: scale(.85); }
+.mini-three { left: 96px; transform: scale(1.05); }
+
+.crate-spark {
+    position: absolute;
+    color: #ffe1a0;
+    text-shadow: 0 0 12px #f8c663;
+    animation: twinkle .7s ease-in-out infinite alternate;
+}
+
+.spark-one { top: 15px; left: 12px; }
+.spark-two { top: 18px; right: 11px; animation-delay: .35s; }
+
+.ribbon {
+    position: absolute;
+    top: 31px;
+    left: 5px;
+    width: 125px;
+    height: 17px;
+
+    border-top: 2px dashed #edb4c4;
+    border-radius: 50%;
+    transform: rotate(-7deg);
+}
+
+/* COHETE CENTRAL FUNCIONAL */
 
 .rocket-stage {
     position: absolute;
     z-index: 5;
     left: 50%;
     bottom: 42px;
-
     transform: translateX(-50%);
 
     width: 105px;
@@ -273,7 +416,6 @@ body {
     border: 0;
     background: transparent;
     cursor: pointer;
-
     -webkit-tap-highlight-color: transparent;
 }
 
@@ -301,14 +443,10 @@ body {
     top: 26px;
     width: 36px;
     height: 99px;
-
     border-radius: 50% 50% 25% 25%;
 
     background: linear-gradient(
-        90deg,
-        #abb9c8,
-        #ffffff 45%,
-        #a2b2c2
+        90deg, #abb9c8, #fff 45%, #a2b2c2
     );
 
     border: 1px solid white;
@@ -319,17 +457,13 @@ body {
     z-index: 2;
     top: 0;
     left: 2px;
-
     width: 36px;
     height: 42px;
 
     clip-path: polygon(50% 0, 100% 100%, 0 100%);
 
     background: linear-gradient(
-        90deg,
-        #b77d35,
-        #ffe5a0,
-        #b77d35
+        90deg, #b77d35, #ffe5a0, #b77d35
     );
 }
 
@@ -338,14 +472,11 @@ body {
     z-index: 3;
     top: 53px;
     left: 13px;
-
     width: 15px;
     height: 15px;
-
     border-radius: 50%;
     background: #173b59;
     border: 3px solid #e7c57c;
-
     box-shadow: 0 0 12px #a8d9ff;
 }
 
@@ -368,32 +499,22 @@ body {
     clip-path: polygon(0 0, 100% 35%, 100% 100%, 0 100%);
 }
 
-/* LLAMA */
-
 .rocket-flame {
     position: absolute;
     top: 133px;
     left: 13px;
-
     width: 15px;
     height: 51px;
-
     border-radius: 50%;
 
     background: linear-gradient(
-        #fff7bd,
-        #ffbd3c,
-        #f34b30,
-        transparent
+        #fff7bd, #ffbd3c, #f34b30, transparent
     );
 
     filter: blur(2px);
     transform-origin: top;
-
     animation: flame .12s infinite alternate;
 }
-
-/* HUMO */
 
 .rocket-smoke {
     position: absolute;
@@ -403,21 +524,19 @@ body {
     height: 60px;
 
     background: radial-gradient(
-        ellipse,
-        #dce5ed99,
-        transparent 70%
+        ellipse, #dce5ed99, transparent 70%
     );
 
     filter: blur(10px);
 }
 
-/* DESPEGUE */
+/* DESPEGUE INMEDIATO */
 
 .launch-scene.launching .rocket-stage {
-    animation: rocketLaunch 1.5s cubic-bezier(.15,.65,.3,1) forwards;
+    animation: rocketLaunch 1.05s cubic-bezier(.15,.65,.3,1) forwards;
 }
 
-/* CANVAS */
+/* PARTÍCULAS */
 
 #particleCanvas {
     position: absolute;
@@ -443,17 +562,15 @@ body {
     font-size: 10px;
     letter-spacing: 2px;
     color: #f1d18f;
-
     text-shadow: 0 2px 8px black;
     pointer-events: none;
 }
 
-/* PIE DE PÁGINA */
+/* PIE */
 
 footer {
     padding: 30px 5px;
     text-align: center;
-
     color: #7d8ba0;
     font-size: 9px;
     letter-spacing: 2px;
@@ -479,11 +596,6 @@ footer span {
         opacity: 1;
     }
 
-    60% {
-        transform: translateX(-50%) translateY(-330px) scale(.7);
-        opacity: 1;
-    }
-
     100% {
         transform: translateX(-50%) translateY(-760px) scale(.2);
         opacity: 0;
@@ -496,9 +608,7 @@ footer span {
         transform: translate(0,0) rotate(-35deg);
     }
 
-    20% {
-        opacity: 1;
-    }
+    20% { opacity: 1; }
 
     100% {
         opacity: 0;
@@ -506,16 +616,17 @@ footer span {
     }
 }
 
-/* CELULARES */
+@keyframes twinkle {
+    from { opacity: .35; transform: scale(.8); }
+    to { opacity: 1; transform: scale(1.25); }
+}
+
+/* CELULAR */
 
 @media (max-width: 600px) {
-    .container {
-        width: 94%;
-    }
+    .container { width: 94%; }
 
-    .header {
-        height: 57px;
-    }
+    .header { height: 57px; }
 
     .status {
         font-size: 7px;
@@ -526,22 +637,31 @@ footer span {
         padding: 32px 5px 25px;
     }
 
-    .introduction h3 {
-        font-size: 12px;
+    .introduction h3 { font-size: 12px; }
+
+    .launch-scene { height: 680px; }
+
+    .rocket-stage { bottom: 42px; }
+
+    .decor-crate {
+        width: 105px;
+        height: 73px;
+        bottom: 76px;
     }
 
-    .launch-scene {
-        height: 680px;
-    }
+    .crate-left { left: 1%; }
+    .crate-right { right: 1%; }
 
-    .rocket-stage {
-        bottom: 42px;
-    }
+    .mini-two { left: 46px; }
+    .mini-three { left: 73px; }
+
+    .ribbon { width: 93px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
     .rocket-flame,
-    .shooting-star {
+    .shooting-star,
+    .crate-spark {
         animation-duration: .5s;
     }
 }

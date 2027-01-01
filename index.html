@@ -1,195 +1,178 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#080b14">
-    <meta name="description" content="Una sorpresa especial de Año Nuevo, hecha con amor.">
 
-    <title>Para mi niña hermosa ❤️</title>
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#080d19">
+
+    <title>New Year Rocket Launch ❤️</title>
 
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <div class="page-shell">
+    <main class="container">
 
-        <!-- BARRA SUPERIOR -->
-        <nav class="navbar">
-            <a class="brand" href="#">
+        <header class="header">
+
+            <div class="brand">
                 ✦ NEW YEAR <span>2027</span>
-            </a>
+            </div>
 
-            <div class="nav-status">
+            <div class="status">
                 <span class="status-dot"></span>
                 UNA SORPRESA ESPECIAL
             </div>
-        </nav>
 
-        <main>
+        </header>
 
-            <!-- TITULO PRINCIPAL -->
-            <header class="hero">
-                <div class="eyebrow">✧ UNA NOCHE PARA RECORDAR ✧</div>
 
-                <h1>
-                    New Year Rocket
-                    <span>Launch</span>
-                </h1>
+        <section class="introduction">
 
-                <p>
-                    Hay deseos que merecen llegar hasta las estrellas.
-                </p>
-            </header>
+            <p>✧ UNA NOCHE PARA RECORDAR ✧</p>
 
-            <!-- ESCENARIO DEL COHETE -->
-            <section class="launch-scene" id="launchScene">
+            <h1>
+                New Year Rocket
+                <span>Launch</span>
+            </h1>
 
-                <div class="stars"></div>
+            <h3>
+                Hay deseos que merecen llegar hasta las estrellas.
+            </h3>
 
-                <div class="moon"></div>
+        </section>
 
-                <div class="shooting-star"></div>
 
-                <!-- CIUDAD -->
-                <div class="city">
-                    <i></i><i></i><i></i><i></i><i></i>
-                    <i></i><i></i><i></i><i></i><i></i>
+        <!-- ESCENARIO PRINCIPAL -->
+
+        <section class="launch-scene" id="launchScene">
+
+            <!-- ESTRELLAS -->
+
+            <div class="stars"></div>
+
+            <div class="moon"></div>
+
+            <div class="shooting-star"></div>
+
+
+            <!-- CIUDAD -->
+
+            <div class="city">
+
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+
+            </div>
+
+
+            <!-- PLATAFORMA DEL COHETE -->
+
+            <div class="launch-platform"></div>
+
+
+            <!-- COHETE CLICABLE -->
+
+            <button
+                type="button"
+                class="rocket-stage"
+                id="rocketButton"
+                aria-label="Pulsa el cohete para comenzar la sorpresa">
+
+                <div class="rocket-smoke"></div>
+
+                <div class="rocket">
+
+                    <div class="rocket-nose"></div>
+
+                    <div class="rocket-body"></div>
+
+                    <div class="rocket-window"></div>
+
+                    <div class="rocket-fin left"></div>
+
+                    <div class="rocket-fin right"></div>
+
+                    <div class="rocket-flame"></div>
+
                 </div>
 
-                <!-- PLATAFORMA -->
-                <div class="launch-platform"></div>
+            </button>
 
-                <!-- COHETE -->
-                <div class="rocket-stage" id="rocketStage">
 
-                    <div class="rocket-smoke"></div>
+            <!-- AQUÍ SE DIBUJAN LAS PARTÍCULAS -->
 
-                    <div class="rocket">
+            <canvas id="particleCanvas"></canvas>
 
-                        <div class="rocket-nose"></div>
 
-                        <div class="rocket-body"></div>
+            <!-- INDICACIONES -->
 
-                        <div class="rocket-window"></div>
+            <div class="scene-status" id="sceneStatus">
 
-                        <div class="rocket-fin fin-left"></div>
+                🚀 TOCA EL COHETE PARA COMENZAR
 
-                        <div class="rocket-fin fin-right"></div>
+            </div>
 
-                        <div class="rocket-flame"></div>
+        </section>
 
-                    </div>
 
-                </div>
+        <!-- CONTROL DE MÚSICA -->
 
-                <!-- FUEGOS ARTIFICIALES -->
-                <canvas id="fireworks"></canvas>
+        <section class="music-controls">
 
-                <!-- AÑO NUEVO -->
-                <div class="year" id="year">
-                    2027
-                </div>
+            <button id="musicButton" type="button">
 
-                <!-- MENSAJE FINAL -->
-                <div class="scene-message" id="sceneMessage">
+                <span id="musicIcon">♫</span>
 
-                    <strong>
-                        ¡Happy New Year, mi niña hermosa!
-                    </strong>
+                <span id="musicText">
+                    Activar mi música
+                </span>
 
-                    <span>
-                        Con todo mi cariño ❤️
-                    </span>
+            </button>
 
-                </div>
+            <p>
+                Una canción especial para una persona especial ❤️
+            </p>
 
-                <div class="scene-hint" id="sceneHint">
-                    PULSA EL BOTÓN PARA COMENZAR EL LANZAMIENTO
-                </div>
+        </section>
 
-            </section>
 
-            <!-- BOTONES -->
-            <section class="controls">
+        <!-- MÚSICA PERSONAL -->
 
-                <button id="launchBtn" class="launch-button">
-                    🚀 Iniciar la sorpresa
-                    <span>↗</span>
-                </button>
+        <audio
+            id="backgroundMusic"
+            src="musica.mp3"
+            preload="auto"
+            loop>
+        </audio>
 
-                <button id="musicBtn" class="music-button"
-                        aria-pressed="false">
 
-                    <span id="musicIcon">♫</span>
-
-                    <span id="musicLabel">
-                        Activar música
-                    </span>
-
-                </button>
-
-                <p class="music-note">
-                    Activa la música para acompañar esta sorpresa.
-                </p>
-
-            </section>
-
-            <!-- DEDICATORIA -->
-            <section class="dedication">
-
-                <div class="dedication-line">
-                    ✧ UN MENSAJE SOLO PARA TI ✧
-                </div>
-
-                <div class="heart">
-                    ♥
-                </div>
-
-                <h2>
-                    Mi niña hermosa
-                </h2>
-
-                <p>
-                    Que este 2027 te regale razones infinitas para
-                    sonreír, sueños que se hagan realidad y momentos
-                    que se queden para siempre en tu corazón.
-                </p>
-
-                <p>
-                    Gracias por ser esa personita tan especial que
-                    ilumina mis días. Deseo que cada paso que des
-                    te acerque a todo lo bonito que mereces.
-                </p>
-
-                <p>
-                    No sé qué sorpresas traerá el futuro, pero me
-                    hace mucha ilusión imaginar nuevos momentos
-                    bonitos a tu lado.
-                </p>
-
-                <div class="signature">
-                    Con muchísimo cariño,
-
-                    <strong>
-                        Alguien que te quiere ❤️
-                    </strong>
-                </div>
-
-            </section>
-
-        </main>
-
-        <!-- PIE DE PAGINA -->
         <footer>
-            HECHO CON AMOR · PARA UNA PERSONA INCREÍBLE
+
+            HECHO CON AMOR PARA MI NIÑA HERMOSA
+
             <span>♥</span>
+
         </footer>
 
-    </div>
+    </main>
+
 
     <script src="script.js"></script>
 
 </body>
+
 </html>

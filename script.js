@@ -1,60 +1,83 @@
-// =====================================
-// MI REGALO 2027 ❤️
-// Animaciones, cohete, fuegos artificiales
-// y música instrumental.
-// =====================================
+// ============================================
+// MI REGALO - NEW YEAR ROCKET LAUNCH
+// Secuencia de partículas 2026 -> 2027 -> AMOR
+// ============================================
+
+
+// ELEMENTOS HTML
 
 const scene = document.getElementById("launchScene");
 
-const launchBtn = document.getElementById("launchBtn");
+const rocketButton = document.getElementById("rocketButton");
 
-const musicBtn = document.getElementById("musicBtn");
-
-const musicLabel = document.getElementById("musicLabel");
-
-const musicIcon = document.getElementById("musicIcon");
-
-const hint = document.getElementById("sceneHint");
-
-const canvas = document.getElementById("fireworks");
+const canvas = document.getElementById("particleCanvas");
 
 const ctx = canvas.getContext("2d");
 
+const sceneStatus = document.getElementById("sceneStatus");
 
-// =====================================
-// VARIABLES
-// =====================================
+const musicButton = document.getElementById("musicButton");
+
+const musicText = document.getElementById("musicText");
+
+const musicIcon = document.getElementById("musicIcon");
+
+const audio = document.getElementById("backgroundMusic");
+
+
+// VARIABLES PRINCIPALES
+
+const PARTICLES_PER_DIGIT = 180;
+
+const TOTAL_PARTICLES = PARTICLES_PER_DIGIT * 4;
+
+const GOLD = "#f5cf7b";
 
 let particles = [];
 
-let animating = false;
+let particleMode = "none";
 
-let launched = false;
+let started = false;
 
-let pendingTimers = [];
+let animationFrame = null;
 
-let audioContext = null;
+let flashStart = 0;
 
-let musicTimer = null;
+let explosionX = 0;
 
-let musicOn = false;
+let explosionY = 0;
 
-let noteIndex = 0;
+let musicPlaying = false;
 
 
-// =====================================
-// AJUSTAR CANVAS
-// =====================================
+// CONFIGURAR MÚSICA
+
+audio.volume = 0.70;
+
+audio.loop = true;
+
+
+// ============================================
+// AJUSTAR EL CANVAS
+// ============================================
+
+let W = 0;
+
+let H = 0;
 
 function resizeCanvas() {
 
-    const rect = canvas.getBoundingClientRect();
+    const rect = scene.getBoundingClientRect();
 
-    const dpr = window.devicePixelRatio || 1;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-    canvas.width = Math.max(1, rect.width * dpr);
+    W = rect.width;
 
-    canvas.height = Math.max(1, rect.height * dpr);
+    H = rect.height;
+
+    canvas.width = Math.max(1, Math.round(W * dpr));
+
+    canvas.height = Math.max(1, Math.round(H * dpr));
 
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
@@ -65,466 +88,877 @@ window.addEventListener("resize", resizeCanvas);
 resizeCanvas();
 
 
-// =====================================
-// CONTROL DE TEMPORIZADORES
-// =====================================
+// ============================================
+// GENERADOR DE PUNTOS PARA FORMAR LETRAS
+// ============================================
 
-function later(callback, delay) {
+function pickPoints(samples, count, fallbackX, fallbackY) {
 
-    const timer = setTimeout(() => {
+    const result = [];
 
-        pendingTimers = pendingTimers.filter(
-            item => item !== timer
+    if (samples.length === 0) {
+
+        for (let i = 0; i < count; i++) {
+
+            result.push({
+                x: fallbackX,
+                y: fallbackY
+            });
+
+        }
+
+        return result;
+
+    }
+
+    for (let i = 0; i < count; i++) {
+
+        const index = Math.floor(
+            i * samples.length / count
         );
 
-        callback();
+        result.push(samples[index]);
 
-    }, delay);
+    }
 
-    pendingTimers.push(timer);
+    return result;
 
 }
 
-function clearPendingTimers() {
 
-    pendingTimers.forEach(timer => {
+// ============================================
+// OBTENER LAS PARTÍCULAS DE UN NÚMERO
+// ============================================
 
-        clearTimeout(timer);
+function sampleGlyph(char, x, baseline, fontSize) {
 
-        clearInterval(timer);
+    const offscreen = document.createElement("canvas");
+
+    offscreen.width = Math.ceil(W);
+
+    offscreen.height = Math.ceil(H);
+
+    const off = offscreen.getContext("2d");
+
+    off.font = `900 ${fontSize}px Georgia`;
+
+    off.textAlign = "left";
+
+    off.textBaseline = "alphabetic";
+
+    off.fillStyle = "#ffffff";
+
+    const width = off.measureText(char).width;
+
+    off.fillText(char, x, baseline);
+
+    const left = Math.max(0, Math.floor(x - 2));
+
+    const top = Math.max(
+        0,
+        Math.floor(baseline - fontSize * 1.15)
+    );
+
+    const right = Math.min(
+        W,
+        Math.ceil(x + width + 3)
+    );
+
+    const bottom = Math.min(
+        H,
+        Math.ceil(baseline + fontSize * 0.25)
+    );
+
+    const image = off.getImageData(
+        left,
+        top,
+        Math.max(1, right - left),
+        Math.max(1, bottom - top)
+    );
+
+    const samples = [];
+
+    const imageWidth = Math.max(1, right - left);
+
+    const imageHeight = Math.max(1, bottom - top);
+
+    for (let y = 0; y < imageHeight; y += 2) {
+
+        for (let px = 0; px < imageWidth; px += 2) {
+
+            const index = (y * imageWidth + px) * 4;
+
+            const alpha = image.data[index + 3];
+
+            if (alpha > 65) {
+
+                samples.push({
+
+                    x: left + px,
+
+                    y: top + y
+
+                });
+
+            }
+
+        }
+
+    }
+
+    return pickPoints(
+        samples,
+        PARTICLES_PER_DIGIT,
+        x + width / 2,
+        baseline - fontSize / 2
+    );
+
+}
+
+
+// ============================================
+// CONSTRUIR LOS OBJETIVOS 2026 O 2027
+// ============================================
+
+function getDigitGroups(text) {
+
+    const fontSize = Math.min(170, W * 0.19);
+
+    const font = `900 ${fontSize}px Georgia`;
+
+    const measureCanvas = document.createElement("canvas");
+
+    const measure = measureCanvas.getContext("2d");
+
+    measure.font = font;
+
+    const gap = fontSize * 0.10;
+
+    const widths = [...text].map(char => {
+
+        return measure.measureText(char).width;
 
     });
 
-    pendingTimers = [];
+    const totalWidth = widths.reduce(
+        (sum, width) => sum + width,
+        0
+    ) + gap * (text.length - 1);
+
+    let cursor = (W - totalWidth) / 2;
+
+    const baseline = H * 0.46 + fontSize * 0.30;
+
+    const groups = [];
+
+    for (let i = 0; i < text.length; i++) {
+
+        const char = text[i];
+
+        const points = sampleGlyph(
+            char,
+            cursor,
+            baseline,
+            fontSize
+        );
+
+        groups.push(points);
+
+        cursor += widths[i] + gap;
+
+    }
+
+    return groups;
 
 }
 
 
-// =====================================
-// CREAR EXPLOSIÓN
-// =====================================
+// ============================================
+// CREAR EL OBJETIVO DEL MENSAJE ROMÁNTICO
+// ============================================
 
-function burst(x, y) {
+function sampleMessageLine(text, fontSize, baseline) {
 
-    const colors = [
-        "#ffe6a1",
-        "#f6c45e",
-        "#fff8df",
-        "#ff9db8",
-        "#9bdcff",
-        "#e9a5ff"
+    const offscreen = document.createElement("canvas");
+
+    offscreen.width = Math.ceil(W);
+
+    offscreen.height = Math.ceil(H);
+
+    const off = offscreen.getContext("2d");
+
+    let size = fontSize;
+
+    off.font = `700 ${size}px Georgia`;
+
+    // Ajustar texto para que quepa en el celular.
+
+    while (
+        off.measureText(text).width > W - 26 &&
+        size > 8
+    ) {
+
+        size--;
+
+        off.font = `700 ${size}px Georgia`;
+
+    }
+
+    off.textAlign = "center";
+
+    off.textBaseline = "middle";
+
+    off.fillStyle = "#ffffff";
+
+    off.fillText(text, W / 2, baseline);
+
+    const top = Math.max(0, Math.floor(baseline - size));
+
+    const bottom = Math.min(
+        H,
+        Math.ceil(baseline + size)
+    );
+
+    const image = off.getImageData(
+        0,
+        top,
+        Math.ceil(W),
+        Math.max(1, bottom - top)
+    );
+
+    const samples = [];
+
+    const height = Math.max(1, bottom - top);
+
+    for (let y = 0; y < height; y += 2) {
+
+        for (let x = 0; x < W; x += 2) {
+
+            const index = (
+                y * Math.ceil(W) + x
+            ) * 4;
+
+            if (image.data[index + 3] > 65) {
+
+                samples.push({
+
+                    x: x,
+
+                    y: top + y
+
+                });
+
+            }
+
+        }
+
+    }
+
+    return samples;
+
+}
+
+
+// ============================================
+// CONSTRUIR EL MENSAJE FINAL
+// ============================================
+
+function getMessageTargets() {
+
+    const lines = [
+
+        "Mi niña hermosa",
+
+        "Que este 2027 te regale razones infinitas",
+
+        "para sonreír, sueños que se hagan realidad",
+
+        "y momentos que se queden para siempre",
+
+        "en tu corazón. Gracias por ser esa",
+
+        "personita tan especial que ilumina mis días.",
+
+        "Deseo que cada paso te acerque a todo",
+
+        "lo bonito que mereces.",
+
+        "No sé qué sorpresas traerá el futuro,",
+
+        "pero me hace mucha ilusión imaginar",
+
+        "momentos bonitos a tu lado."
+
     ];
 
-    for (let i = 0; i < 95; i++) {
+    const titleSize = Math.min(34, W * 0.09);
 
-        const angle = Math.random() * Math.PI * 2;
+    const bodySize = Math.min(15, W * 0.033);
 
-        const speed = 1 + Math.random() * 4.1;
+    const lineGap = bodySize * 1.48;
 
-        particles.push({
+    const totalHeight =
+        titleSize * 1.2 +
+        8 +
+        (lines.length - 1) * lineGap;
 
-            x: x,
+    let baseline =
+        (H - totalHeight) / 2 +
+        titleSize * 0.58;
 
-            y: y,
+    const targets = [];
 
-            vx: Math.cos(angle) * speed,
+    const perLine = Math.floor(
+        TOTAL_PARTICLES / lines.length
+    );
 
-            vy: Math.sin(angle) * speed,
+    lines.forEach((line, index) => {
 
-            life: 55 + Math.random() * 35,
+        const isTitle = index === 0;
 
-            max: 90,
+        const fontSize = isTitle
+            ? titleSize
+            : bodySize;
 
-            radius: 1 + Math.random() * 2.2,
+        const samples = sampleMessageLine(
+            line,
+            fontSize,
+            baseline
+        );
 
-            color: colors[
-                Math.floor(Math.random() * colors.length)
-            ]
+        const selected = pickPoints(
+            samples,
+            perLine,
+            W / 2,
+            baseline
+        );
+
+        const colors = isTitle
+            ? ["#fff0bd", "#f6cf79"]
+            : ["#fff1d1", "#f5d99d"];
+
+        selected.forEach((point, i) => {
+
+            targets.push({
+
+                x: point.x,
+
+                y: point.y,
+
+                color: colors[i % colors.length]
+
+            });
+
+        });
+
+        if (isTitle) {
+
+            baseline += titleSize * 1.2 + 8;
+
+        } else {
+
+            baseline += lineGap;
+
+        }
+
+    });
+
+    // Completar cualquier partícula sobrante.
+
+    while (targets.length < TOTAL_PARTICLES) {
+
+        targets.push({
+
+            x: W / 2,
+
+            y: H / 2,
+
+            color: GOLD
 
         });
 
     }
 
-}
-
-
-// =====================================
-// ANIMACIÓN DE PARTÍCULAS
-// =====================================
-
-function drawFrame() {
-
-    const width = canvas.clientWidth;
-
-    const height = canvas.clientHeight;
-
-    ctx.clearRect(0, 0, width, height);
-
-    particles = particles.filter(
-        particle => particle.life > 0
-    );
-
-    for (const particle of particles) {
-
-        particle.x += particle.vx;
-
-        particle.y += particle.vy;
-
-        particle.vy += 0.025;
-
-        particle.vx *= 0.993;
-
-        particle.life--;
-
-        ctx.globalAlpha = Math.max(
-            0,
-            particle.life / particle.max
-        );
-
-        ctx.fillStyle = particle.color;
-
-        ctx.beginPath();
-
-        ctx.arc(
-            particle.x,
-            particle.y,
-            particle.radius,
-            0,
-            Math.PI * 2
-        );
-
-        ctx.fill();
-
-    }
-
-    ctx.globalAlpha = 1;
-
-    if (particles.length > 0) {
-
-        requestAnimationFrame(drawFrame);
-
-    } else {
-
-        animating = false;
-
-    }
+    return targets.slice(0, TOTAL_PARTICLES);
 
 }
 
 
-// =====================================
-// LANZAR FUEGOS ARTIFICIALES
-// =====================================
+// ============================================
+// ENCENDER EL MOTOR DE ANIMACIÓN
+// ============================================
 
-function fireworksBurst() {
+function startAnimation() {
 
-    if (!animating) {
-
-        animating = true;
-
-        requestAnimationFrame(drawFrame);
-
-    }
-
-    const width = canvas.clientWidth;
-
-    const height = canvas.clientHeight;
-
-    burst(
-
-        width * (0.15 + Math.random() * 0.7),
-
-        height * (0.12 + Math.random() * 0.48)
-
-    );
-
-}
-
-
-// =====================================
-// INICIAR LA SORPRESA
-// =====================================
-
-function startShow() {
-
-    // Reiniciar si ya se había iniciado
-
-    if (launched) {
-
-        clearPendingTimers();
-
-        scene.classList.remove(
-            "started",
-            "launched",
-            "celebrating"
-        );
-
-        particles = [];
-
-        ctx.clearRect(
-            0,
-            0,
-            canvas.clientWidth,
-            canvas.clientHeight
-        );
-
-        launchBtn.innerHTML =
-            "🚀 Iniciar la sorpresa <span>↗</span>";
-
-        hint.textContent =
-            "PULSA EL BOTÓN PARA COMENZAR EL LANZAMIENTO";
-
-        launched = false;
+    if (animationFrame !== null) {
 
         return;
 
     }
 
-    launched = true;
+    function animate() {
 
-    scene.classList.add("started");
+        const now = performance.now();
 
-    launchBtn.textContent = "✨ Volver a ver la sorpresa";
-
-    hint.textContent =
-        "¡QUE TODOS TUS DESEOS LLEGUEN A LAS ESTRELLAS!";
-
-    // Encender el cohete
-
-    later(() => {
-
-        scene.classList.add("launched");
-
-    }, 500);
+        ctx.clearRect(0, 0, W, H);
 
 
-    // Mostrar el año nuevo
+        // EFECTO DE LUZ DE LA EXPLOSIÓN
 
-    later(() => {
+        if (flashStart > 0) {
 
-        scene.classList.add("celebrating");
+            const elapsed = now - flashStart;
 
-        for (let i = 0; i < 5; i++) {
+            const duration = 550;
 
-            later(() => {
+            if (elapsed < duration) {
 
-                fireworksBurst();
+                const progress = elapsed / duration;
 
-            }, i * 380);
+                const radius = 15 + progress * 115;
 
-        }
+                ctx.beginPath();
 
-    }, 3600);
+                ctx.arc(
+                    explosionX,
+                    explosionY,
+                    radius,
+                    0,
+                    Math.PI * 2
+                );
 
+                ctx.strokeStyle =
+                    `rgba(255,235,170,${1 - progress})`;
 
-    // Secuencia de fuegos artificiales
+                ctx.lineWidth = 5 * (1 - progress);
 
-    let count = 0;
+                ctx.stroke();
 
-    const fireworksInterval = setInterval(() => {
-
-        fireworksBurst();
-
-        count++;
-
-        if (count >= 13) {
-
-            clearInterval(fireworksInterval);
+            }
 
         }
 
-    }, 550);
 
-    pendingTimers.push(fireworksInterval);
+        // DIBUJAR CADA PARTÍCULA
+
+        for (const p of particles) {
+
+            if (particleMode === "burst") {
+
+                p.x += p.vx;
+
+                p.y += p.vy;
+
+                p.vx *= 0.985;
+
+                p.vy *= 0.985;
+
+                p.vy += 0.012;
+
+            } else {
+
+                const dx = p.tx - p.x;
+
+                const dy = p.ty - p.y;
+
+                p.vx = (p.vx + dx * 0.035) * 0.82;
+
+                p.vy = (p.vy + dy * 0.035) * 0.82;
+
+                p.x += p.vx;
+
+                p.y += p.vy;
+
+                p.alpha += (
+                    p.alphaTarget - p.alpha
+                ) * 0.075;
+
+            }
+
+            ctx.globalAlpha = Math.max(
+                0,
+                Math.min(1, p.alpha)
+            );
+
+            ctx.fillStyle = p.color;
+
+            ctx.shadowColor = p.color;
+
+            ctx.shadowBlur = 4;
+
+            ctx.beginPath();
+
+            ctx.arc(
+                p.x,
+                p.y,
+                p.radius,
+                0,
+                Math.PI * 2
+            );
+
+            ctx.fill();
+
+        }
+
+        ctx.globalAlpha = 1;
+
+        ctx.shadowBlur = 0;
+
+
+        animationFrame = requestAnimationFrame(animate);
+
+    }
+
+    animate();
 
 }
 
 
-// =====================================
-// BOTÓN DE LANZAMIENTO
-// =====================================
+// ============================================
+// UNA SOLA GRAN EXPLOSIÓN
+// ============================================
 
-launchBtn.addEventListener("click", startShow);
+function createExplosion() {
 
+    explosionX = W / 2;
 
-// =====================================
-// MÚSICA INSTRUMENTAL ORIGINAL
-// =====================================
+    explosionY = H * 0.43;
 
-// Notas musicales en frecuencias Hz.
-// Esta melodía se genera en el navegador.
+    flashStart = performance.now();
 
-const melody = [
+    const colors = [
 
-    523.25,
-    659.25,
-    783.99,
-    659.25,
+        "#fff6d0",
 
-    587.33,
-    698.46,
-    880,
-    698.46,
+        "#ffe09a",
 
-    523.25,
-    659.25,
-    783.99,
-    1046.5,
+        "#f5c768",
 
-    880,
-    783.99,
-    659.25,
-    587.33
+        "#ffffff",
 
-];
+        "#efb84f"
 
-
-// =====================================
-// REPRODUCIR UNA NOTA
-// =====================================
-
-function playNote() {
-
-    if (!audioContext || !musicOn) {
-
-        return;
-
-    }
-
-    const now = audioContext.currentTime;
-
-    const frequency = melody[
-        noteIndex % melody.length
     ];
 
-    noteIndex++;
+    particles = [];
 
-    // Sonido principal
+    particleMode = "burst";
 
-    const oscillator = audioContext.createOscillator();
+    for (let digit = 0; digit < 4; digit++) {
 
-    const gain = audioContext.createGain();
+        for (
+            let i = 0;
+            i < PARTICLES_PER_DIGIT;
+            i++
+        ) {
 
-    oscillator.type = "sine";
+            const angle = Math.random() * Math.PI * 2;
 
-    oscillator.frequency.value = frequency;
+            const speed = 3 + Math.random() * 8;
 
-    gain.gain.setValueAtTime(0.0001, now);
+            particles.push({
 
-    gain.gain.exponentialRampToValueAtTime(
-        0.055,
-        now + 0.04
-    );
+                x: explosionX,
 
-    gain.gain.exponentialRampToValueAtTime(
-        0.0001,
-        now + 0.62
-    );
+                y: explosionY,
 
-    oscillator.connect(gain);
+                vx: Math.cos(angle) * speed,
 
-    gain.connect(audioContext.destination);
+                vy: Math.sin(angle) * speed,
 
-    oscillator.start(now);
+                tx: explosionX,
 
-    oscillator.stop(now + 0.65);
+                ty: explosionY,
+
+                alpha: 1,
+
+                alphaTarget: 1,
+
+                radius: 1.2 + Math.random() * 1.4,
+
+                digitIndex: digit,
+
+                slot: i,
+
+                color: colors[
+                    Math.floor(Math.random() * colors.length)
+                ]
+
+            });
+
+        }
+
+    }
+
+    startAnimation();
+
+    sceneStatus.textContent =
+        "✨ ¡UNA EXPLOSIÓN DE SUEÑOS! ✨";
 
 
-    // Segunda nota armónica
+    // DESPUÉS DE LA EXPLOSIÓN SE FORMA 2026
 
-    const shimmer = audioContext.createOscillator();
+    setTimeout(() => {
 
-    const shimmerGain = audioContext.createGain();
+        formYear2026();
 
-    shimmer.type = "sine";
-
-    shimmer.frequency.value = frequency * 2.01;
-
-    shimmerGain.gain.setValueAtTime(0.0001, now);
-
-    shimmerGain.gain.exponentialRampToValueAtTime(
-        0.012,
-        now + 0.04
-    );
-
-    shimmerGain.gain.exponentialRampToValueAtTime(
-        0.0001,
-        now + 0.5
-    );
-
-    shimmer.connect(shimmerGain);
-
-    shimmerGain.connect(audioContext.destination);
-
-    shimmer.start(now);
-
-    shimmer.stop(now + 0.55);
+    }, 1050);
 
 }
 
 
-// =====================================
-// ACTIVAR O PAUSAR MÚSICA
-// =====================================
+// ============================================
+// LAS PARTÍCULAS FORMAN 2026
+// ============================================
 
-function toggleMusic() {
+function formYear2026() {
 
-    // Crear el motor de audio después
-    // de que el usuario pulse el botón.
+    const groups = getDigitGroups("2026");
 
-    if (!audioContext) {
+    particleMode = "gather2026";
 
-        const AudioContextClass =
-            window.AudioContext ||
-            window.webkitAudioContext;
+    particles.forEach(p => {
 
-        if (!AudioContextClass) {
+        const target = groups[p.digitIndex][p.slot];
 
-            musicLabel.textContent =
-                "Audio no disponible";
+        p.tx = target.x;
 
-            return;
+        p.ty = target.y;
+
+        p.alphaTarget = 1;
+
+        p.vx = 0;
+
+        p.vy = 0;
+
+        p.color = GOLD;
+
+    });
+
+    sceneStatus.textContent =
+        "✨ LOS DESEOS SE CONVIERTEN EN 2026 ✨";
+
+
+    // DESPUÉS EL SEIS SE DESINTEGRA
+
+    setTimeout(() => {
+
+        transformSixToSeven();
+
+    }, 2600);
+
+}
+
+
+// ============================================
+// EL NÚMERO SEIS DESAPARECE
+// ============================================
+
+function transformSixToSeven() {
+
+    particleMode = "sixFade";
+
+    sceneStatus.textContent =
+        "✨ UN NUEVO AÑO ESTÁ POR COMENZAR...";
+
+
+    particles.forEach(p => {
+
+        // SOLAMENTE ACTUAMOS SOBRE EL ÚLTIMO DÍGITO.
+
+        if (p.digitIndex === 3) {
+
+            const angle = Math.random() * Math.PI * 2;
+
+            const distance = 35 + Math.random() * 100;
+
+            p.tx = p.x + Math.cos(angle) * distance;
+
+            p.ty = p.y + Math.sin(angle) * distance;
+
+            p.alphaTarget = 0;
+
+            p.vx = 0;
+
+            p.vy = 0;
 
         }
 
-        audioContext = new AudioContextClass();
+    });
+
+
+    // LAS MISMAS PARTÍCULAS SE REORGANIZAN EN EL 7
+
+    setTimeout(() => {
+
+        formYear2027();
+
+    }, 800);
+
+}
+
+
+// ============================================
+// SE FORMA 2027
+// ============================================
+
+function formYear2027() {
+
+    const groups = getDigitGroups("2027");
+
+    particleMode = "gather2027";
+
+    particles.forEach(p => {
+
+        if (p.digitIndex === 3) {
+
+            const target = groups[3][p.slot];
+
+            p.tx = target.x;
+
+            p.ty = target.y;
+
+            p.alpha = 0.02;
+
+            p.alphaTarget = 1;
+
+            p.vx = 0;
+
+            p.vy = 0;
+
+            p.color = "#ffe7a2";
+
+        }
+
+    });
+
+    sceneStatus.textContent =
+        "❤️ ¡BIENVENIDO 2027! ❤️";
+
+
+    // DESPUÉS LOS NÚMEROS SE CONVIERTEN EN EL MENSAJE
+
+    setTimeout(() => {
+
+        formRomanticMessage();
+
+    }, 2300);
+
+}
+
+
+// ============================================
+// LAS PARTÍCULAS FORMAN LA DEDICATORIA
+// ============================================
+
+function formRomanticMessage() {
+
+    particleMode = "messageGather";
+
+    const targets = getMessageTargets();
+
+    particles.forEach((p, index) => {
+
+        const target = targets[index];
+
+        p.tx = target.x;
+
+        p.ty = target.y;
+
+        p.color = target.color;
+
+        p.alphaTarget = 1;
+
+        p.vx = 0;
+
+        p.vy = 0;
+
+        p.digitIndex = -1;
+
+    });
+
+    sceneStatus.textContent =
+        "❤️ CON TODO MI CARIÑO, PARA TI ❤️";
+
+}
+
+
+// ============================================
+// SECUENCIA COMPLETA DEL COHETE
+// ============================================
+
+function startRocketSequence() {
+
+    if (started) {
+
+        return;
 
     }
 
-    if (audioContext.state === "suspended") {
+    started = true;
 
-        audioContext.resume();
+    rocketButton.disabled = true;
 
-    }
+    scene.classList.add("launching");
 
-    musicOn = !musicOn;
+    sceneStatus.textContent =
+        "🚀 ¡EL COHETE ESTÁ DESPEGANDO!";
 
-    if (musicOn) {
 
-        playNote();
+    // INICIAR LA MÚSICA PERSONAL
 
-        musicTimer = setInterval(playNote, 390);
+    playMusic();
 
-        musicLabel.textContent = "Pausar música";
+
+    // UNA SOLA EXPLOSIÓN AL TERMINAR EL DESPEGUE
+
+    setTimeout(() => {
+
+        createExplosion();
+
+    }, 1450);
+
+}
+
+
+// ============================================
+// CLIC EN EL COHETE
+// ============================================
+
+rocketButton.addEventListener(
+    "click",
+    startRocketSequence
+);
+
+
+// ============================================
+// REPRODUCIR LA CANCIÓN DEL USUARIO
+// ============================================
+
+async function playMusic() {
+
+    try {
+
+        await audio.play();
+
+        musicPlaying = true;
+
+        musicText.textContent = "Pausar música";
 
         musicIcon.textContent = "♫";
 
-        musicBtn.setAttribute(
-            "aria-pressed",
-            "true"
-        );
+    } catch (error) {
 
-    } else {
+        musicPlaying = false;
 
-        clearInterval(musicTimer);
-
-        musicLabel.textContent = "Activar música";
+        musicText.textContent =
+            "Revisar archivo musica.mp3";
 
         musicIcon.textContent = "♪";
 
-        musicBtn.setAttribute(
-            "aria-pressed",
-            "false"
+        console.error(
+            "No se pudo reproducir la música:",
+            error
         );
 
     }
@@ -532,11 +966,31 @@ function toggleMusic() {
 }
 
 
-// =====================================
-// BOTÓN DE MÚSICA
-// =====================================
+// ============================================
+// BOTÓN PARA PAUSAR O REANUDAR LA CANCIÓN
+// ============================================
 
-musicBtn.addEventListener("click", toggleMusic);
+musicButton.addEventListener("click", async () => {
+
+    if (musicPlaying) {
+
+        audio.pause();
+
+        musicPlaying = false;
+
+        musicText.textContent = "Activar mi música";
+
+        musicIcon.textContent = "♪";
+
+    } else {
+
+        await playMusic();
+
+    }
+
+});
 
 
-console.log("❤️ Mi regalo está funcionando correctamente.");
+console.log(
+    "❤️ Secuencia New Year Rocket Launch preparada."
+);

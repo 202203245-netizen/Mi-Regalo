@@ -1,7 +1,7 @@
-// ==========================================
+// ===========================================
 // MI REGALO 2027 ❤️
-// COHETE -> EXPLOSION -> 2026 -> 2027 -> AMOR
-// ==========================================
+// VERSION FINAL: PARTICULAS MAS LEGIBLES
+// ===========================================
 
 const scene = document.getElementById("launchScene");
 const rocket = document.getElementById("rocketButton");
@@ -10,28 +10,25 @@ const ctx = canvas.getContext("2d");
 const statusText = document.getElementById("sceneStatus");
 const music = document.getElementById("backgroundMusic");
 
-const PARTICLES_PER_DIGIT = 3000;
-const TOTAL_PARTICLES = 12000;
+const PER_DIGIT = 3000;
+const TOTAL = 12000;
 
 let particles = [];
-let W = 0;
-let H = 0;
+let W = 0, H = 0;
 let started = false;
 let mode = "none";
+let running = false;
 let animationId = null;
-let animationActive = false;
-
-let explosionTime = 0;
-let explosionX = 0;
-let explosionY = 0;
+let messageLayout = [];
 
 
-// ==========================================
-// MUSICA PERSONAL
-// ==========================================
+// ===========================================
+// MUSICA AUTOMATICA
+// ===========================================
 
 music.volume = 0.85;
 music.loop = true;
+music.preload = "auto";
 
 function startMusic() {
 
@@ -39,18 +36,16 @@ function startMusic() {
 
     music.play().catch(error => {
         console.log(
-            "El navegador necesita que el usuario interactúe para reproducir la música.",
+            "Reproducción automática bloqueada por el navegador.",
             error
         );
     });
-
 }
 
-// Intentar reproducir al abrir.
+// Intentar al abrir.
 window.addEventListener("load", startMusic, { once: true });
 
-// Si el navegador bloquea la reproducción automática,
-// el primer toque en la pantalla inicia la canción.
+// Iniciar con el primer toque o clic en cualquier zona.
 document.addEventListener(
     "pointerdown",
     startMusic,
@@ -63,12 +58,18 @@ document.addEventListener(
     { once: true }
 );
 
+music.addEventListener("error", () => {
+    console.error(
+        "No se encontró musica.mp3. Comprueba que esté en la raíz."
+    );
+});
 
-// ==========================================
-// AJUSTAR CANVAS
-// ==========================================
 
-function resizeCanvas() {
+// ===========================================
+// CANVAS
+// ===========================================
+
+function resize() {
 
     const rect = scene.getBoundingClientRect();
 
@@ -87,16 +88,15 @@ function resizeCanvas() {
 
 }
 
-window.addEventListener("resize", resizeCanvas);
+window.addEventListener("resize", resize);
+resize();
 
-resizeCanvas();
 
+// ===========================================
+// MASCARA DE TEXTO
+// ===========================================
 
-// ==========================================
-// MASCARA DE LETRAS Y NUMEROS
-// ==========================================
-
-function getMaskPoints(text, font, centerX, centerY) {
+function createMask(text, font, centerX, centerY) {
 
     const offscreen = document.createElement("canvas");
 
@@ -108,116 +108,81 @@ function getMaskPoints(text, font, centerX, centerY) {
     off.font = font;
     off.textAlign = "center";
     off.textBaseline = "middle";
-    off.fillStyle = "#ffffff";
+    off.fillStyle = "white";
 
     off.fillText(text, centerX, centerY);
 
     const image = off.getImageData(
-        0, 0,
-        offscreen.width,
-        offscreen.height
+        0, 0, offscreen.width, offscreen.height
     );
 
-    const samples = [];
+    const points = [];
 
-    // Recorrer el interior de las letras.
-    // Cada punto representa una zona iluminada del texto.
+    // Escaneo de píxeles para rellenar todo
+    // el interior de los trazos de las letras.
 
     for (let y = 0; y < offscreen.height; y += 2) {
 
         for (let x = 0; x < offscreen.width; x += 2) {
 
-            const index = (
-                y * offscreen.width + x
-            ) * 4;
+            const index = (y * offscreen.width + x) * 4;
 
             if (image.data[index + 3] > 100) {
-
-                samples.push({ x, y });
-
+                points.push({ x, y });
             }
 
         }
 
     }
 
-    return samples;
-
+    return points;
 }
 
 
-// ==========================================
-// DISTRIBUIR PUNTOS ALEATORIAMENTE
-// ==========================================
+// ===========================================
+// SELECCION ALEATORIA DE PUNTOS
+// ===========================================
 
-function choosePoints(source, count) {
+function distribute(source, count) {
+
+    const result = [];
 
     if (!source.length) {
-
         return Array.from({ length: count }, () => ({
             x: W / 2,
             y: H / 2
         }));
-
     }
 
-    const pool = source.slice();
+    for (let i = 0; i < count; i++) {
 
-    const result = [];
-
-    const limit = Math.min(count, pool.length);
-
-    // Mezclar los píxeles antes de seleccionarlos.
-    // Esto evita las líneas horizontales.
-
-    for (let i = 0; i < limit; i++) {
-
-        const j = i + Math.floor(
-            Math.random() * (pool.length - i)
-        );
-
-        [pool[i], pool[j]] = [pool[j], pool[i]];
-
-        result.push(pool[i]);
-
-    }
-
-    // Completar con puntos distribuidos si hacen falta.
-
-    while (result.length < count) {
-
-        const p = source[
+        const point = source[
             Math.floor(Math.random() * source.length)
         ];
 
         result.push({
-
-            x: p.x + (Math.random() - 0.5),
-
-            y: p.y + (Math.random() - 0.5)
-
+            x: point.x + (Math.random() - 0.5) * 0.5,
+            y: point.y + (Math.random() - 0.5) * 0.5
         });
 
     }
 
     return result;
-
 }
 
 
-// ==========================================
-// FORMAR 2026 Y 2027
-// ==========================================
+// ===========================================
+// FORMAR LOS NUMEROS 2026 Y 2027
+// ===========================================
 
-function getDigitGroups(text) {
+function getDigits(text) {
 
-    const size = Math.min(230, W * 0.20);
+    const size = Math.min(220, W * 0.19);
 
     const font = `900 ${size}px Georgia`;
 
-    const measureCanvas = document.createElement("canvas");
-
-    const measure = measureCanvas.getContext("2d");
+    const measure = document.createElement("canvas")
+        .getContext("2d");
 
     measure.font = font;
 
@@ -228,116 +193,109 @@ function getDigitGroups(text) {
     );
 
     const totalWidth = widths.reduce(
-        (a, b) => a + b,
-        0
+        (a, b) => a + b, 0
     ) + gap * (text.length - 1);
 
-    let cursor = (W - totalWidth) / 2;
+    let x = (W - totalWidth) / 2;
 
-    const groups = [];
-
-    const centerY = H * 0.45;
+    const result = [];
 
     for (let i = 0; i < text.length; i++) {
 
-        const centerX = cursor + widths[i] / 2;
+        const centerX = x + widths[i] / 2;
 
-        const mask = getMaskPoints(
+        const points = createMask(
             text[i],
             font,
             centerX,
-            centerY
+            H * 0.44
         );
 
-        groups.push(
-            choosePoints(mask, PARTICLES_PER_DIGIT)
+        result.push(
+            distribute(points, PER_DIGIT)
         );
 
-        cursor += widths[i] + gap;
+        x += widths[i] + gap;
 
     }
 
-    return groups;
-
+    return result;
 }
 
 
-// ==========================================
-// MENSAJE ROMANTICO GRANDE
-// ==========================================
+// ===========================================
+// MENSAJE ROMANTICO
+// ===========================================
 
 function getMessageTargets() {
+
+    const titleSize = Math.max(
+        32,
+        Math.min(49, W * 0.045)
+    );
+
+    const bodySize = Math.max(
+        17,
+        Math.min(29, W * 0.027)
+    );
 
     const lines = [
         {
             text: "Mi niña hermosa",
-            size: Math.min(48, Math.max(30, W * 0.043)),
-            color: "#ffe7a2",
+            size: titleSize,
+            color: "#ffe6a0",
             weight: 900
         },
         {
             text: "Que este 2027 te regale",
-            size: Math.min(25, Math.max(15, W * 0.021)),
-            color: "#fff3d0"
+            size: bodySize,
+            color: "#fff4d8",
+            weight: 800
         },
         {
             text: "razones infinitas para sonreír,",
-            size: Math.min(25, Math.max(15, W * 0.021)),
-            color: "#fff3d0"
+            size: bodySize,
+            color: "#fff4d8",
+            weight: 800
         },
         {
-            text: "sueños que se hagan realidad.",
-            size: Math.min(25, Math.max(15, W * 0.021)),
-            color: "#fff3d0"
+            text: "sueños cumplidos y momentos preciosos,",
+            size: bodySize,
+            color: "#fff4d8",
+            weight: 800
         },
         {
-            text: "Gracias por iluminar mis días.",
-            size: Math.min(25, Math.max(15, W * 0.021)),
-            color: "#fff3d0"
-        },
-        {
-            text: "Mereces todo lo bonito de la vida.",
-            size: Math.min(25, Math.max(15, W * 0.021)),
-            color: "#fff3d0"
-        },
-        {
-            text: "Espero vivir momentos preciosos",
-            size: Math.min(25, Math.max(15, W * 0.021)),
-            color: "#fff3d0"
-        },
-        {
-            text: "y crear recuerdos junto a ti.",
-            size: Math.min(25, Math.max(15, W * 0.021)),
-            color: "#fff3d0"
+            text: "que llenen tu corazón de alegría.",
+            size: bodySize,
+            color: "#fff4d8",
+            weight: 800
         },
         {
             text: "Con todo mi cariño ❤️",
-            size: Math.min(28, Math.max(16, W * 0.023)),
+            size: bodySize + 2,
             color: "#ffabc4",
-            weight: 800
+            weight: 900
         }
     ];
 
-    const availableWidth = W - 55;
+    const measure = document.createElement("canvas")
+        .getContext("2d");
 
-    // Ajustar automáticamente cada línea al ancho.
-    const measure = document.createElement("canvas").getContext("2d");
+    // Adaptar las líneas al ancho del escenario.
 
     lines.forEach(line => {
 
         let size = line.size;
 
-        while (size > 11) {
+        while (size > 12) {
 
             measure.font =
-                `${line.weight || 700} ${size}px Georgia`;
+                `${line.weight} ${size}px Arial`;
 
             if (
                 measure.measureText(line.text).width
-                <= availableWidth
-            ) {
-                break;
-            }
+                < W - 40
+            ) break;
 
             size--;
 
@@ -348,56 +306,64 @@ function getMessageTargets() {
     });
 
     const totalHeight = lines.reduce(
-        (sum, line) => sum + line.finalSize * 1.36,
+        (sum, line) => sum + line.finalSize * 1.42,
         0
     );
 
-    let cursorY = (H - totalHeight) / 2;
+    let y = (H - totalHeight) / 2 +
+        lines[0].finalSize / 2;
 
     const masks = [];
 
-    // Crear la máscara individual de cada línea.
+    messageLayout = [];
+
     lines.forEach(line => {
 
         const font =
-            `${line.weight || 700} ${line.finalSize}px Georgia`;
+            `${line.weight} ${line.finalSize}px Arial`;
 
-        const centerY =
-            cursorY + line.finalSize * 0.55;
-
-        const samples = getMaskPoints(
+        const points = createMask(
             line.text,
             font,
             W / 2,
-            centerY
+            y
         );
 
         masks.push({
-            samples,
+            points,
             color: line.color
         });
 
-        cursorY += line.finalSize * 1.36;
+        // Guardar la posición para dibujar una
+        // silueta muy tenue debajo de las partículas.
+
+        messageLayout.push({
+            text: line.text,
+            font,
+            y,
+            color: line.color
+        });
+
+        y += line.finalSize * 1.42;
 
     });
 
-    // Repartir las partículas según la superficie
-    // real que ocupa cada línea.
 
-    const totalSamples = masks.reduce(
-        (sum, item) => sum + item.samples.length,
+    // Distribución proporcional de las 12.000 partículas.
+
+    const totalPoints = masks.reduce(
+        (sum, item) => sum + item.points.length,
         0
     );
 
     const quotas = masks.map(item =>
-        TOTAL_PARTICLES *
-        item.samples.length /
-        Math.max(1, totalSamples)
+        TOTAL * item.points.length /
+        Math.max(1, totalPoints)
     );
 
     const counts = quotas.map(Math.floor);
 
-    let remaining = TOTAL_PARTICLES -
+    let remaining = TOTAL -
         counts.reduce((a, b) => a + b, 0);
 
     const remainders = quotas
@@ -408,185 +374,211 @@ function getMessageTargets() {
         .sort((a, b) => b.fraction - a.fraction);
 
     for (let i = 0; i < remaining; i++) {
-
         counts[remainders[i].index]++;
-
     }
 
     const targets = [];
 
     masks.forEach((item, index) => {
 
-        const points = choosePoints(
-            item.samples,
+        const points = distribute(
+            item.points,
             counts[index]
         );
 
         points.forEach(point => {
-
             targets.push({
                 x: point.x,
                 y: point.y,
                 color: item.color
             });
-
         });
 
     });
 
-    return targets.slice(0, TOTAL_PARTICLES);
+    return targets;
+}
+
+
+// ===========================================
+// SILUETA DE TEXTO PARA MEJOR LECTURA
+// ===========================================
+
+function drawMessageUnderlay() {
+
+    if (mode !== "message") return;
+
+    ctx.save();
+
+    // Capa tenue para que las palabras sean
+    // legibles mientras las estrellas se acomodan.
+
+    ctx.globalAlpha = 0.22;
+
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+
+    for (const line of messageLayout) {
+
+        ctx.font = line.font;
+        ctx.fillStyle = line.color;
+
+        ctx.shadowColor = line.color;
+        ctx.shadowBlur = 4;
+
+        ctx.fillText(
+            line.text,
+            W / 2,
+            line.y
+        );
+
+    }
+
+    ctx.restore();
 
 }
 
 
-// ==========================================
-// MOTOR DE PARTICULAS OPTIMIZADO
-// ==========================================
+// ===========================================
+// ANIMACION OPTIMIZADA
+// ===========================================
 
-function startAnimation() {
+function animate() {
 
-    if (animationActive) return;
+    if (!running) return;
 
-    animationActive = true;
+    ctx.clearRect(0, 0, W, H);
 
-    function animate() {
+    // Dibujar la silueta debajo de los puntos.
 
-        if (!animationActive) {
+    drawMessageUnderlay();
 
-            animationId = null;
-            return;
+    // DESTELLO DE LA EXPLOSION
 
-        }
+    if (explosionTime > 0) {
 
-        ctx.clearRect(0, 0, W, H);
+        const elapsed = performance.now() - explosionTime;
 
-        // DESTELLO INICIAL
+        if (elapsed < 550) {
 
-        if (explosionTime > 0) {
+            const progress = elapsed / 550;
 
-            const elapsed =
-                performance.now() - explosionTime;
-
-            if (elapsed < 550) {
-
-                const progress = elapsed / 550;
-
-                ctx.beginPath();
-
-                ctx.arc(
-                    explosionX,
-                    explosionY,
-                    20 + progress * 170,
-                    0,
-                    Math.PI * 2
-                );
-
-                ctx.strokeStyle =
-                    `rgba(255,235,170,${1-progress})`;
-
-                ctx.lineWidth = 8 * (1-progress);
-
-                ctx.stroke();
-
-            }
-
-        }
-
-        // AGRUPAR POR COLOR Y OPACIDAD.
-        // Evita dibujar cada partícula con un fill separado.
-
-        const batches = new Map();
-
-        for (const p of particles) {
-
-            if (mode === "burst") {
-
-                p.x += p.vx;
-                p.y += p.vy;
-
-                p.vx *= 0.985;
-                p.vy *= 0.985;
-                p.vy += 0.018;
-
-            } else {
-
-                const dx = p.tx - p.x;
-                const dy = p.ty - p.y;
-
-                p.vx = (p.vx + dx * 0.06) * 0.72;
-                p.vy = (p.vy + dy * 0.06) * 0.72;
-
-                p.x += p.vx;
-                p.y += p.vy;
-
-                p.alpha += (
-                    p.alphaTarget - p.alpha
-                ) * 0.12;
-
-            }
-
-            if (p.alpha < 0.02) continue;
-
-            const opacity =
-                Math.round(p.alpha * 10) / 10;
-
-            const key = p.color + "|" + opacity;
-
-            if (!batches.has(key)) {
-
-                batches.set(key, {
-                    color: p.color,
-                    opacity,
-                    items: []
-                });
-
-            }
-
-            batches.get(key).items.push(p);
-
-        }
-
-        // UN SOLO TRAZADO POR GRUPO.
-        // Sin shadowBlur: letras mucho más nítidas.
-
-        for (const group of batches.values()) {
-
-            ctx.globalAlpha = group.opacity;
-            ctx.fillStyle = group.color;
             ctx.beginPath();
 
-            for (const p of group.items) {
+            ctx.arc(
+                explosionX,
+                explosionY,
+                20 + progress * 150,
+                0,
+                Math.PI * 2
+            );
 
-                ctx.moveTo(p.x + p.radius, p.y);
+            ctx.strokeStyle =
+                `rgba(255,230,170,${1-progress})`;
 
-                ctx.arc(
-                    p.x,
-                    p.y,
-                    p.radius,
-                    0,
-                    Math.PI * 2
-                );
+            ctx.lineWidth = 7 * (1-progress);
 
-            }
-
-            ctx.fill();
+            ctx.stroke();
 
         }
 
-        ctx.globalAlpha = 1;
+    }
 
-        animationId = requestAnimationFrame(animate);
+    // AGRUPAR PARTICULAS POR COLOR.
+
+    const batches = new Map();
+
+    for (const p of particles) {
+
+        if (mode === "burst") {
+
+            p.x += p.vx;
+            p.y += p.vy;
+
+            p.vx *= 0.985;
+            p.vy *= 0.985;
+
+        } else {
+
+            const dx = p.tx - p.x;
+            const dy = p.ty - p.y;
+
+            p.vx = (
+                p.vx + dx * 0.065
+            ) * 0.74;
+
+            p.vy = (
+                p.vy + dy * 0.065
+            ) * 0.74;
+
+            p.x += p.vx;
+            p.y += p.vy;
+
+            p.alpha += (
+                p.alphaTarget - p.alpha
+            ) * 0.14;
+
+        }
+
+        if (p.alpha < 0.02) continue;
+
+        const opacity =
+            Math.round(p.alpha * 10) / 10;
+
+        const key = p.color + "|" + opacity;
+
+        if (!batches.has(key)) {
+            batches.set(key, {
+                color: p.color,
+                opacity,
+                items: []
+            });
+        }
+
+        batches.get(key).items.push(p);
 
     }
+
+    // DIBUJAR LOS GRUPOS DE PARTICULAS.
+
+    for (const group of batches.values()) {
+
+        ctx.globalAlpha = group.opacity;
+        ctx.fillStyle = group.color;
+        ctx.beginPath();
+
+        for (const p of group.items) {
+
+            ctx.moveTo(p.x + p.radius, p.y);
+
+            ctx.arc(
+                p.x,
+                p.y,
+                p.radius,
+                0,
+                Math.PI * 2
+            );
+
+        }
+
+        ctx.fill();
+
+    }
+
+    ctx.globalAlpha = 1;
 
     animationId = requestAnimationFrame(animate);
 
 }
 
 
-// ==========================================
-// UNA GRAN EXPLOSION
-// ==========================================
+// ===========================================
+// EXPLOSION GIGANTE
+// ===========================================
+
+let explosionTime = 0;
+let explosionX = 0;
+let explosionY = 0;
 
 function createExplosion() {
 
@@ -594,6 +586,9 @@ function createExplosion() {
     explosionY = H * 0.42;
 
     explosionTime = performance.now();
+
+    particles = [];
+    mode = "burst";
 
     const colors = [
         "#ffffff",
@@ -603,22 +598,13 @@ function createExplosion() {
         "#efb84f"
     ];
 
-    particles = [];
-    mode = "burst";
-
     for (let digit = 0; digit < 4; digit++) {
 
-        for (
-            let i = 0;
-            i < PARTICLES_PER_DIGIT;
-            i++
-        ) {
+        for (let i = 0; i < PER_DIGIT; i++) {
 
-            const angle =
-                Math.random() * Math.PI * 2;
+            const angle = Math.random() * Math.PI * 2;
 
-            const speed =
-                4 + Math.random() * 10;
+            const speed = 4 + Math.random() * 10;
 
             particles.push({
 
@@ -634,7 +620,7 @@ function createExplosion() {
                 alpha: 1,
                 alphaTarget: 1,
 
-                radius: 0.9 + Math.random() * 0.7,
+                radius: 1.4 + Math.random() * 0.6,
 
                 digitIndex: digit,
                 slot: i,
@@ -649,30 +635,30 @@ function createExplosion() {
 
     }
 
-    startAnimation();
+    running = true;
+    animate();
 
     statusText.textContent =
-        "✨ ¡UNA GRAN EXPLOSION DE LUZ! ✨";
+        "✨ ¡UNA EXPLOSION DE LUZ! ✨";
 
-    setTimeout(formYear2026, 950);
+    setTimeout(form2026, 850);
 
 }
 
 
-// ==========================================
+// ===========================================
 // FORMAR 2026
-// ==========================================
+// ===========================================
 
-function formYear2026() {
+function form2026() {
 
-    const groups = getDigitGroups("2026");
+    const groups = getDigits("2026");
 
-    mode = "gather2026";
+    mode = "year";
 
     particles.forEach(p => {
 
-        const target =
-            groups[p.digitIndex][p.slot];
+        const target = groups[p.digitIndex][p.slot];
 
         p.tx = target.x;
         p.ty = target.y;
@@ -687,61 +673,55 @@ function formYear2026() {
 
     });
 
-    statusText.textContent =
-        "✨ LAS PARTICULAS FORMAN 2026 ✨";
+    statusText.textContent = "✨ 2026 ✨";
 
-    setTimeout(transformSixToSeven, 1700);
+    setTimeout(changeSix, 1400);
 
 }
 
 
-// ==========================================
-// TRANSFORMAR EL 6 EN 7
-// ==========================================
+// ===========================================
+// TRANSFORMAR 6 EN 7
+// ===========================================
 
-function transformSixToSeven() {
+function changeSix() {
 
-    mode = "sixFade";
-
-    statusText.textContent =
-        "✨ UN NUEVO AÑO ESTA POR COMENZAR...";
+    mode = "fade";
 
     particles.forEach(p => {
 
         if (p.digitIndex === 3) {
 
-            const angle =
-                Math.random() * Math.PI * 2;
+            const angle = Math.random() * Math.PI * 2;
 
-            const distance =
-                45 + Math.random() * 110;
+            const distance = 40 + Math.random() * 100;
 
             p.tx = p.x + Math.cos(angle) * distance;
             p.ty = p.y + Math.sin(angle) * distance;
 
             p.alphaTarget = 0;
 
-            p.vx = 0;
-            p.vy = 0;
-
         }
 
     });
 
-    setTimeout(formYear2027, 550);
+    statusText.textContent =
+        "✨ UN NUEVO AÑO COMIENZA ✨";
+
+    setTimeout(form2027, 500);
 
 }
 
 
-// ==========================================
+// ===========================================
 // FORMAR 2027
-// ==========================================
+// ===========================================
 
-function formYear2027() {
+function form2027() {
 
-    const groups = getDigitGroups("2027");
+    const groups = getDigits("2027");
 
-    mode = "gather2027";
+    mode = "year";
 
     particles.forEach(p => {
 
@@ -755,7 +735,7 @@ function formYear2027() {
             p.vx = 0;
             p.vy = 0;
 
-            p.alpha = 0.02;
+            p.alpha = 0.01;
             p.alphaTarget = 1;
 
             p.color = "#ffe7a2";
@@ -767,20 +747,20 @@ function formYear2027() {
     statusText.textContent =
         "❤️ ¡BIENVENIDO 2027! ❤️";
 
-    setTimeout(formRomanticMessage, 1300);
+    setTimeout(formMessage, 1300);
 
 }
 
 
-// ==========================================
-// FORMAR DEDICATORIA
-// ==========================================
+// ===========================================
+// FORMAR MENSAJE FINAL
+// ===========================================
 
-function formRomanticMessage() {
+function formMessage() {
 
     const targets = getMessageTargets();
 
-    mode = "messageGather";
+    mode = "message";
 
     particles.forEach((p, index) => {
 
@@ -792,7 +772,10 @@ function formRomanticMessage() {
         p.vx = 0;
         p.vy = 0;
 
+        p.alpha = 1;
         p.alphaTarget = 1;
+
+        p.radius = 1.45 + Math.random() * 0.45;
 
         p.color = target.color;
 
@@ -803,62 +786,48 @@ function formRomanticMessage() {
     statusText.textContent =
         "❤️ CON TODO MI CARIÑO, PARA TI ❤️";
 
-    // Mantener el mensaje unos segundos
-    // y detener el trabajo cuando esté formado.
+    // Dejar el mensaje visible y detener
+    // la animación cuando termine de formarse.
 
     setTimeout(() => {
 
-        animationActive = false;
+        running = false;
 
         if (animationId !== null) {
-
             cancelAnimationFrame(animationId);
-
             animationId = null;
-
         }
 
-    }, 4500);
+    }, 3200);
 
 }
 
 
-// ==========================================
-// DESPEGUE INMEDIATO
-// ==========================================
+// ===========================================
+// INICIAR COHETE
+// ===========================================
 
-function startRocketSequence() {
+function startSequence() {
 
     if (started) return;
 
     started = true;
-
     rocket.disabled = true;
 
-    // La canción intenta iniciar con este mismo toque.
+    // El mismo toque que lanza el cohete
+    // inicia el audio si el navegador lo permite.
+
     startMusic();
 
-    // El cohete sale inmediatamente.
     scene.classList.add("launching");
 
     statusText.textContent =
         "🚀 ¡EL COHETE ESTA DESPEGANDO!";
 
-    // La explosión ocurre al terminar el despegue.
     setTimeout(createExplosion, 1000);
 
 }
 
+rocket.addEventListener("click", startSequence);
 
-// ==========================================
-// UNICO COHETE FUNCIONAL
-// ==========================================
-
-rocket.addEventListener(
-    "click",
-    startRocketSequence
-);
-
-console.log(
-    "❤️ Mi Regalo: escena cargada correctamente."
-);
+console.log("Mi regalo 2027 preparado correctamente ❤️");

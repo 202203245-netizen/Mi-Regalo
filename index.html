@@ -1,52 +1,195 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#071326">
-  <title>Para mi niña hermosa ❤️</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080b14">
+    <meta name="description" content="Una sorpresa especial de Año Nuevo, hecha con amor.">
+
+    <title>Para mi niña hermosa ❤️</title>
+
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-  <div class="stars" aria-hidden="true"></div>
-  <main class="page">
-    <header class="top"><span class="pill">✦ UNA SORPRESA PARA TI ✦</span></header>
 
-    <section class="intro">
-      <p class="eyebrow">CON TODO MI AMOR</p>
-      <h1>Feliz Año <span>2027</span></h1>
-      <p class="subtitle">Un nuevo año, mil sueños… y mi deseo más bonito: seguir compartiendo momentos contigo.</p>
-    </section>
+    <div class="page-shell">
 
-    <section class="sky" aria-label="Animación de un cohete">
-      <div class="moon"></div>
-      <div class="city"></div>
-      <div class="launch-glow"></div>
-      <div class="rocket-wrap" id="rocket">
-        <div class="smoke smoke1"></div><div class="smoke smoke2"></div>
-        <div class="flame"></div>
-        <div class="rocket">
-          <div class="nose"></div><div class="window"></div>
-          <div class="body"></div><div class="fin left"></div><div class="fin right"></div>
-        </div>
-      </div>
-      <div class="launch-pad">✦</div>
-      <div class="sky-caption" id="skyCaption">Preparando una sorpresa para ti…</div>
-      <canvas id="fireworks"></canvas>
-    </section>
+        <!-- BARRA SUPERIOR -->
+        <nav class="navbar">
+            <a class="brand" href="#">
+                ✦ NEW YEAR <span>2027</span>
+            </a>
 
-    <section class="message-card">
-      <div class="heart">♥</div>
-      <p class="small">PARA LA DUEÑA DE MUCHAS DE MIS SONRISAS</p>
-      <h2>Mi niña hermosa</h2>
-      <p class="letter">Quiero que este nuevo año llegue cargado de alegría, salud, oportunidades y sueños cumplidos para ti. Gracias por hacer mis días más bonitos con tu presencia. Deseo que nunca te falten motivos para sonreír y que, cuando el camino se ponga difícil, recuerdes lo valiosa, fuerte y especial que eres.</p>
-      <p class="letter">No sé qué sorpresas nos traerá el futuro, pero sí sé que me hace ilusión vivir muchos momentos bonitos a tu lado. Que este 2027 sea tan precioso como tu sonrisa.</p>
-      <p class="signature">Con muchísimo cariño, <span>alguien que te quiere ❤️</span></p>
-      <button id="surpriseBtn" type="button">✨ Encender nuestra sorpresa</button>
-    </section>
+            <div class="nav-status">
+                <span class="status-dot"></span>
+                UNA SORPRESA ESPECIAL
+            </div>
+        </nav>
 
-    <footer>HECHO CON AMOR, SOLO PARA TI <span>♥</span></footer>
-  </main>
-  <script src="script.js"></script>
+        <main>
+
+            <!-- TITULO PRINCIPAL -->
+            <header class="hero">
+                <div class="eyebrow">✧ UNA NOCHE PARA RECORDAR ✧</div>
+
+                <h1>
+                    New Year Rocket
+                    <span>Launch</span>
+                </h1>
+
+                <p>
+                    Hay deseos que merecen llegar hasta las estrellas.
+                </p>
+            </header>
+
+            <!-- ESCENARIO DEL COHETE -->
+            <section class="launch-scene" id="launchScene">
+
+                <div class="stars"></div>
+
+                <div class="moon"></div>
+
+                <div class="shooting-star"></div>
+
+                <!-- CIUDAD -->
+                <div class="city">
+                    <i></i><i></i><i></i><i></i><i></i>
+                    <i></i><i></i><i></i><i></i><i></i>
+                </div>
+
+                <!-- PLATAFORMA -->
+                <div class="launch-platform"></div>
+
+                <!-- COHETE -->
+                <div class="rocket-stage" id="rocketStage">
+
+                    <div class="rocket-smoke"></div>
+
+                    <div class="rocket">
+
+                        <div class="rocket-nose"></div>
+
+                        <div class="rocket-body"></div>
+
+                        <div class="rocket-window"></div>
+
+                        <div class="rocket-fin fin-left"></div>
+
+                        <div class="rocket-fin fin-right"></div>
+
+                        <div class="rocket-flame"></div>
+
+                    </div>
+
+                </div>
+
+                <!-- FUEGOS ARTIFICIALES -->
+                <canvas id="fireworks"></canvas>
+
+                <!-- AÑO NUEVO -->
+                <div class="year" id="year">
+                    2027
+                </div>
+
+                <!-- MENSAJE FINAL -->
+                <div class="scene-message" id="sceneMessage">
+
+                    <strong>
+                        ¡Happy New Year, mi niña hermosa!
+                    </strong>
+
+                    <span>
+                        Con todo mi cariño ❤️
+                    </span>
+
+                </div>
+
+                <div class="scene-hint" id="sceneHint">
+                    PULSA EL BOTÓN PARA COMENZAR EL LANZAMIENTO
+                </div>
+
+            </section>
+
+            <!-- BOTONES -->
+            <section class="controls">
+
+                <button id="launchBtn" class="launch-button">
+                    🚀 Iniciar la sorpresa
+                    <span>↗</span>
+                </button>
+
+                <button id="musicBtn" class="music-button"
+                        aria-pressed="false">
+
+                    <span id="musicIcon">♫</span>
+
+                    <span id="musicLabel">
+                        Activar música
+                    </span>
+
+                </button>
+
+                <p class="music-note">
+                    Activa la música para acompañar esta sorpresa.
+                </p>
+
+            </section>
+
+            <!-- DEDICATORIA -->
+            <section class="dedication">
+
+                <div class="dedication-line">
+                    ✧ UN MENSAJE SOLO PARA TI ✧
+                </div>
+
+                <div class="heart">
+                    ♥
+                </div>
+
+                <h2>
+                    Mi niña hermosa
+                </h2>
+
+                <p>
+                    Que este 2027 te regale razones infinitas para
+                    sonreír, sueños que se hagan realidad y momentos
+                    que se queden para siempre en tu corazón.
+                </p>
+
+                <p>
+                    Gracias por ser esa personita tan especial que
+                    ilumina mis días. Deseo que cada paso que des
+                    te acerque a todo lo bonito que mereces.
+                </p>
+
+                <p>
+                    No sé qué sorpresas traerá el futuro, pero me
+                    hace mucha ilusión imaginar nuevos momentos
+                    bonitos a tu lado.
+                </p>
+
+                <div class="signature">
+                    Con muchísimo cariño,
+
+                    <strong>
+                        Alguien que te quiere ❤️
+                    </strong>
+                </div>
+
+            </section>
+
+        </main>
+
+        <!-- PIE DE PAGINA -->
+        <footer>
+            HECHO CON AMOR · PARA UNA PERSONA INCREÍBLE
+            <span>♥</span>
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+
 </body>
 </html>

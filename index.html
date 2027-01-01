@@ -1,13 +1,14 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#080d19">
 
-    <title>Para mi niña hermosa ❤️</title>
+    <title>Mi niña hermosa ❤️</title>
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=6">
 </head>
 
 <body>
@@ -15,9 +16,7 @@
     <main class="container">
 
         <header class="header">
-            <div class="brand">
-                ✦ NEW YEAR <span>2027</span>
-            </div>
+            <div class="brand">✦ NEW YEAR <span>2027</span></div>
 
             <div class="status">
                 <span class="status-dot"></span>
@@ -25,82 +24,49 @@
             </div>
         </header>
 
-
         <section class="introduction">
-
             <p>✧ UNA NOCHE PARA RECORDAR ✧</p>
 
-            <h1>
-                New Year Rocket
-                <span>Launch</span>
-            </h1>
+            <h1>New Year Rocket <span>Launch</span></h1>
 
-            <h3>
-                Hay deseos que merecen llegar hasta las estrellas.
-            </h3>
-
+            <h3>Hay deseos que merecen llegar hasta las estrellas.</h3>
         </section>
-
-
-        <!-- ESCENARIO PRINCIPAL -->
 
         <section class="launch-scene" id="launchScene">
 
             <div class="stars"></div>
-
             <div class="moon"></div>
-
             <div class="shooting-star"></div>
-
-
-            <!-- CIUDAD -->
 
             <div class="city">
                 <i></i><i></i><i></i><i></i><i></i>
                 <i></i><i></i><i></i><i></i><i></i>
             </div>
 
-
-            <!-- BASE DEL COHETE -->
-
             <div class="launch-platform"></div>
 
-
-            <!-- COHETE INTERACTIVO -->
-
+            <!-- COHETE CLICABLE -->
             <button
                 type="button"
                 class="rocket-stage"
                 id="rocketButton"
-                aria-label="Tocar el cohete para iniciar la sorpresa">
+                aria-label="Iniciar la sorpresa tocando el cohete">
 
                 <div class="rocket-smoke"></div>
 
                 <div class="rocket">
-
                     <div class="rocket-nose"></div>
-
                     <div class="rocket-body"></div>
-
                     <div class="rocket-window"></div>
-
                     <div class="rocket-fin left"></div>
-
                     <div class="rocket-fin right"></div>
-
                     <div class="rocket-flame"></div>
-
                 </div>
 
             </button>
 
-
-            <!-- CANVAS DE PARTÍCULAS -->
-
+            <!-- LIENZO DE PARTÍCULAS -->
             <canvas id="particleCanvas"></canvas>
-
-
-            <!-- INDICACIONES -->
 
             <div class="scene-status" id="sceneStatus">
                 🚀 TOCA EL COHETE PARA COMENZAR
@@ -108,26 +74,22 @@
 
         </section>
 
-
-        <!-- AUDIO PERSONAL -->
-
+        <!-- TU CANCIÓN -->
         <audio
             id="backgroundMusic"
             src="musica.mp3"
+            autoplay
             preload="auto"
             loop>
         </audio>
 
-
         <footer>
-            HECHO CON AMOR PARA MI NIÑA HERMOSA
-            <span>♥</span>
+            HECHO CON AMOR PARA MI NIÑA HERMOSA ❤️
         </footer>
 
     </main>
 
-
-    <script src="script.js"></script>
+    <script src="script.js?v=6"></script>
 
 </body>
 </html>

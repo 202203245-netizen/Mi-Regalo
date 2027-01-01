@@ -1,6 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
 
-
 * {
     margin: 0;
     padding: 0;
@@ -9,46 +8,39 @@
 
 :root {
     --gold: #f5cf7b;
-    --light-gold: #fff0c0;
+    --pink: #ff9eb8;
 }
 
 body {
     min-height: 100vh;
-
     color: white;
-
     font-family: 'DM Sans', sans-serif;
 
-    background:
-        radial-gradient(
-            ellipse at 50% 0%,
-            #192b46 0%,
-            #0b1425 48%,
-            #050912 100%
-        );
+    background: radial-gradient(
+        ellipse at 50% 0%,
+        #192b46,
+        #0b1425 48%,
+        #050912
+    );
 }
 
 .container {
-    width: min(1150px, 94%);
+    width: min(1250px, 94%);
     margin: auto;
 }
-
 
 /* ENCABEZADO */
 
 .header {
+    height: 68px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-
-    height: 68px;
-
     border-bottom: 1px solid #ffffff18;
 }
 
 .brand {
     color: #e9edf5;
-
     font-size: 12px;
     font-weight: 800;
     letter-spacing: 2px;
@@ -62,47 +54,36 @@ body {
     display: flex;
     align-items: center;
     gap: 9px;
-
-    font-size: 9px;
     color: #a4afc0;
+    font-size: 9px;
     letter-spacing: 1.5px;
 }
 
 .status-dot {
     width: 7px;
     height: 7px;
-
+    background: var(--gold);
     border-radius: 50%;
-
-    background: #e9c46a;
-
-    box-shadow: 0 0 12px #e9c46a;
+    box-shadow: 0 0 12px var(--gold);
 }
 
-
-/* TÍTULO */
+/* TITULO */
 
 .introduction {
     text-align: center;
-
     padding: 40px 10px 28px;
 }
 
 .introduction p {
     color: var(--gold);
-
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 3px;
 }
 
 .introduction h1 {
+    font: 800 clamp(34px, 6vw, 62px) 'Playfair Display', serif;
     margin: 15px 0;
-
-    font-family: 'Playfair Display', serif;
-
-    font-size: clamp(34px, 6vw, 62px);
-
     color: #fff6e9;
 }
 
@@ -111,42 +92,33 @@ body {
 }
 
 .introduction h3 {
-    font-size: 14px;
-
-    font-weight: 400;
-
     color: #a9b6c8;
+    font-size: 14px;
+    font-weight: 400;
 }
-
 
 /* ESCENARIO */
 
 .launch-scene {
     position: relative;
-
     width: 100%;
-
-    height: 640px;
-
+    height: 740px;
     overflow: hidden;
 
     border: 1px solid #ffffff20;
-
     border-radius: 16px;
 
-    background:
-        linear-gradient(
-            180deg,
-            #091426 0%,
-            #142943 65%,
-            #26394b 100%
-        );
+    background: linear-gradient(
+        180deg,
+        #091426 0%,
+        #142943 65%,
+        #26394b 100%
+    );
 
     box-shadow:
         0 25px 80px #0009,
         inset 0 0 100px #0005;
 }
-
 
 /* ESTRELLAS */
 
@@ -155,57 +127,39 @@ body {
     inset: 0;
 
     background-image:
-
         radial-gradient(1px 1px at 10% 15%, white, transparent),
-
         radial-gradient(2px 2px at 24% 30%, #ffe2a0, transparent),
-
         radial-gradient(1px 1px at 45% 12%, white, transparent),
-
         radial-gradient(1px 1px at 70% 20%, white, transparent),
-
         radial-gradient(2px 2px at 87% 16%, white, transparent),
-
         radial-gradient(1px 1px at 95% 42%, white, transparent),
-
         radial-gradient(1px 1px at 32% 70%, white, transparent),
-
         radial-gradient(2px 2px at 75% 65%, #f5cf7b, transparent);
 
-    opacity: 0.9;
+    opacity: .9;
 }
-
 
 /* LUNA */
 
 .moon {
     position: absolute;
-
-    width: 42px;
-    height: 42px;
-
     top: 10%;
     right: 13%;
-
+    width: 42px;
+    height: 42px;
     border-radius: 50%;
-
     background: #fff0c6;
-
     box-shadow: 0 0 40px #ffe6a766;
 }
-
 
 /* ESTRELLA FUGAZ */
 
 .shooting-star {
     position: absolute;
-
     width: 100px;
     height: 2px;
-
     top: 28%;
     right: 20%;
-
     transform: rotate(-35deg);
 
     background: linear-gradient(
@@ -221,16 +175,13 @@ body {
     animation: shooting 1.3s ease-out;
 }
 
-
 /* CIUDAD */
 
 .city {
     position: absolute;
-
     bottom: 0;
     left: 0;
     right: 0;
-
     height: 85px;
 
     background: #0b1522;
@@ -238,16 +189,13 @@ body {
     display: flex;
     align-items: flex-end;
     justify-content: space-around;
-
     padding: 0 2%;
 }
 
 .city::after {
     content: "";
-
     position: absolute;
     bottom: 0;
-
     width: 100%;
     height: 5px;
 
@@ -260,14 +208,11 @@ body {
 }
 
 .city i {
+    position: relative;
     width: 7%;
     height: 43px;
-
     background: #111f2e;
-
     border: 1px solid #34404e;
-
-    position: relative;
 }
 
 .city i:nth-child(2n) {
@@ -284,9 +229,7 @@ body {
 
 .city i::after {
     content: "";
-
     position: absolute;
-
     inset: 9px 5px;
 
     background: repeating-linear-gradient(
@@ -296,38 +239,28 @@ body {
     );
 }
 
-
 /* PLATAFORMA */
 
 .launch-platform {
     position: absolute;
-
     z-index: 2;
-
     bottom: 5px;
     left: 50%;
-
     transform: translateX(-50%);
 
     width: 110px;
     height: 11px;
-
     border-radius: 50%;
-
     background: var(--gold);
 
-    box-shadow:
-        0 0 30px 14px #f7b84a66;
+    box-shadow: 0 0 30px 14px #f7b84a66;
 }
-
 
 /* COHETE */
 
 .rocket-stage {
     position: absolute;
-
     z-index: 5;
-
     left: 50%;
     bottom: 42px;
 
@@ -337,11 +270,8 @@ body {
     height: 205px;
 
     padding: 0;
-
     border: 0;
-
     background: transparent;
-
     cursor: pointer;
 
     -webkit-tap-highlight-color: transparent;
@@ -359,20 +289,16 @@ body {
 
 .rocket {
     position: absolute;
-
     top: 10px;
     left: 33px;
-
     width: 40px;
     height: 130px;
 }
 
 .rocket-body {
     position: absolute;
-
     left: 2px;
     top: 26px;
-
     width: 36px;
     height: 99px;
 
@@ -390,20 +316,14 @@ body {
 
 .rocket-nose {
     position: absolute;
-
     z-index: 2;
-
     top: 0;
     left: 2px;
 
     width: 36px;
     height: 42px;
 
-    clip-path: polygon(
-        50% 0,
-        100% 100%,
-        0 100%
-    );
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
 
     background: linear-gradient(
         90deg,
@@ -415,9 +335,7 @@ body {
 
 .rocket-window {
     position: absolute;
-
     z-index: 3;
-
     top: 53px;
     left: 13px;
 
@@ -425,58 +343,35 @@ body {
     height: 15px;
 
     border-radius: 50%;
-
     background: #173b59;
-
     border: 3px solid #e7c57c;
 
     box-shadow: 0 0 12px #a8d9ff;
 }
 
-
-/* ALAS */
-
 .rocket-fin {
     position: absolute;
-
     z-index: -1;
-
     bottom: 0;
-
     width: 19px;
     height: 38px;
-
     background: #d45c55;
 }
 
 .rocket-fin.left {
     left: -12px;
-
-    clip-path: polygon(
-        100% 0,
-        100% 100%,
-        0 100%,
-        20% 35%
-    );
+    clip-path: polygon(100% 0, 100% 100%, 0 100%, 20% 35%);
 }
 
 .rocket-fin.right {
     right: -12px;
-
-    clip-path: polygon(
-        0 0,
-        100% 35%,
-        100% 100%,
-        0 100%
-    );
+    clip-path: polygon(0 0, 100% 35%, 100% 100%, 0 100%);
 }
-
 
 /* LLAMA */
 
 .rocket-flame {
     position: absolute;
-
     top: 133px;
     left: 13px;
 
@@ -493,21 +388,17 @@ body {
     );
 
     filter: blur(2px);
-
     transform-origin: top;
 
-    animation: flame 0.12s infinite alternate;
+    animation: flame .12s infinite alternate;
 }
-
 
 /* HUMO */
 
 .rocket-smoke {
     position: absolute;
-
     bottom: 0;
     left: 0;
-
     width: 100px;
     height: 60px;
 
@@ -520,25 +411,17 @@ body {
     filter: blur(10px);
 }
 
-
 /* DESPEGUE */
 
 .launch-scene.launching .rocket-stage {
-
-    animation: rocketLaunch 1.5s
-        cubic-bezier(.15,.65,.3,1)
-        forwards;
-
+    animation: rocketLaunch 1.5s cubic-bezier(.15,.65,.3,1) forwards;
 }
 
-
-/* PARTÍCULAS */
+/* CANVAS */
 
 #particleCanvas {
     position: absolute;
-
     inset: 0;
-
     z-index: 6;
 
     width: 100%;
@@ -547,67 +430,50 @@ body {
     pointer-events: none;
 }
 
-
-/* MENSAJE INFERIOR */
+/* INDICACIÓN */
 
 .scene-status {
     position: absolute;
-
     z-index: 8;
-
     bottom: 16px;
-
     left: 0;
     right: 0;
 
     text-align: center;
-
     font-size: 10px;
-
     letter-spacing: 2px;
-
     color: #f1d18f;
 
     text-shadow: 0 2px 8px black;
-
     pointer-events: none;
 }
-
 
 /* PIE DE PÁGINA */
 
 footer {
     padding: 30px 5px;
-
     text-align: center;
 
     color: #7d8ba0;
-
     font-size: 9px;
-
     letter-spacing: 2px;
 }
 
 footer span {
-    color: #ff9eb8;
-
+    color: var(--pink);
     margin-left: 7px;
 }
-
 
 /* ANIMACIONES */
 
 @keyframes flame {
-
     to {
         transform: scaleX(.7);
         opacity: .65;
     }
-
 }
 
 @keyframes rocketLaunch {
-
     0% {
         transform: translateX(-50%) translateY(0) scale(1);
         opacity: 1;
@@ -622,11 +488,9 @@ footer span {
         transform: translateX(-50%) translateY(-760px) scale(.2);
         opacity: 0;
     }
-
 }
 
 @keyframes shooting {
-
     0% {
         opacity: 0;
         transform: translate(0,0) rotate(-35deg);
@@ -640,14 +504,11 @@ footer span {
         opacity: 0;
         transform: translate(-170px,100px) rotate(-35deg);
     }
-
 }
-
 
 /* CELULARES */
 
 @media (max-width: 600px) {
-
     .container {
         width: 94%;
     }
@@ -670,23 +531,17 @@ footer span {
     }
 
     .launch-scene {
-        height: 570px;
+        height: 680px;
     }
 
     .rocket-stage {
         bottom: 42px;
     }
-
 }
 
-
-/* ACCESIBILIDAD */
-
 @media (prefers-reduced-motion: reduce) {
-
     .rocket-flame,
     .shooting-star {
-        animation-duration: 0.5s;
+        animation-duration: .5s;
     }
-
 }

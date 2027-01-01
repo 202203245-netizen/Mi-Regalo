@@ -1,7 +1,7 @@
-// ============================================
+// ==========================================
 // MI REGALO 2027 ❤️
-// COHETE -> EXPLOSION -> 2026 -> 2027 -> TARJETA
-// ============================================
+// COHETE > EXPLOSION > 2026 > 2027 > MARCO
+// ==========================================
 
 const scene = document.getElementById("launchScene");
 const rocket = document.getElementById("rocketButton");
@@ -12,12 +12,11 @@ const statusText = document.getElementById("sceneStatus");
 const finalMessage = document.getElementById("finalMessage");
 const music = document.getElementById("backgroundMusic");
 
-const PARTICLES_PER_DIGIT = 3000;
-const TOTAL_PARTICLES = 12000;
-const FRAME_PARTICLES = 2600;
+const PER_DIGIT = 3000;
+const TOTAL = 12000;
+const FRAME_COUNT = 2800;
 
 let particles = [];
-
 let W = 0;
 let H = 0;
 
@@ -31,58 +30,33 @@ let explosionX = 0;
 let explosionY = 0;
 
 
-// ============================================
+// ==========================================
 // MUSICA PERSONAL
-// ============================================
+// ==========================================
 
-music.volume = 0.85;
 music.loop = true;
+music.volume = 0.85;
 music.preload = "auto";
 
 function startMusic() {
 
     if (!music.paused) return;
 
-    music.currentTime = 0;
-
-    const promise = music.play();
-
-    if (promise) {
-
-        promise.catch(error => {
-
-            console.error(
-                "No se pudo reproducir musica.mp3:",
-                error
-            );
-
-        });
-
-    }
+    music.play().catch(error => {
+        console.error("Error de música:", error);
+    });
 
 }
 
-music.addEventListener("error", () => {
 
-    console.error(
-        "No se encuentra musica.mp3. Comprueba que esté en la raíz del proyecto."
-    );
-
-});
-
-
-// ============================================
-// CANVAS RESPONSIVE
-// ============================================
+// ==========================================
+// CANVAS
+// ==========================================
 
 function resizeCanvas() {
 
     const rect = scene.getBoundingClientRect();
-
-    const dpr = Math.min(
-        window.devicePixelRatio || 1,
-        2
-    );
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
     W = rect.width;
     H = rect.height;
@@ -98,9 +72,9 @@ window.addEventListener("resize", resizeCanvas);
 resizeCanvas();
 
 
-// ============================================
-// CREAR MASCARA DE TEXTO
-// ============================================
+// ==========================================
+// MASCARA DE NUMEROS
+// ==========================================
 
 function createMask(text, font, centerX, centerY) {
 
@@ -114,16 +88,11 @@ function createMask(text, font, centerX, centerY) {
     off.font = font;
     off.textAlign = "center";
     off.textBaseline = "middle";
-    off.fillStyle = "#ffffff";
+    off.fillStyle = "#fff";
 
     off.fillText(text, centerX, centerY);
 
-    const image = off.getImageData(
-        0,
-        0,
-        offscreen.width,
-        offscreen.height
-    );
+    const image = off.getImageData(0, 0, offscreen.width, offscreen.height);
 
     const points = [];
 
@@ -134,9 +103,7 @@ function createMask(text, font, centerX, centerY) {
             const index = (y * offscreen.width + x) * 4;
 
             if (image.data[index + 3] > 100) {
-
                 points.push({ x, y });
-
             }
 
         }
@@ -148,9 +115,9 @@ function createMask(text, font, centerX, centerY) {
 }
 
 
-// ============================================
-// DISTRIBUIR PARTICULAS ALEATORIAMENTE
-// ============================================
+// ==========================================
+// DISTRIBUIR PARTICULAS
+// ==========================================
 
 function distribute(points, count) {
 
@@ -172,11 +139,8 @@ function distribute(points, count) {
         ];
 
         result.push({
-
-            x: point.x + (Math.random() - 0.5) * 0.5,
-
-            y: point.y + (Math.random() - 0.5) * 0.5
-
+            x: point.x,
+            y: point.y
         });
 
     }
@@ -186,18 +150,16 @@ function distribute(points, count) {
 }
 
 
-// ============================================
-// FORMAR LOS NUMEROS
-// ============================================
+// ==========================================
+// OBJETIVOS PARA 2026 Y 2027
+// ==========================================
 
 function getDigits(text) {
 
     const size = Math.min(220, W * 0.19);
-
     const font = `900 ${size}px Georgia`;
 
-    const measure = document.createElement("canvas")
-        .getContext("2d");
+    const measure = document.createElement("canvas").getContext("2d");
 
     measure.font = font;
 
@@ -207,10 +169,9 @@ function getDigits(text) {
         measure.measureText(char).width
     );
 
-    const totalWidth = widths.reduce(
-        (a, b) => a + b,
-        0
-    ) + gap * (text.length - 1);
+    const totalWidth =
+        widths.reduce((a, b) => a + b, 0) +
+        gap * (text.length - 1);
 
     let cursor = (W - totalWidth) / 2;
 
@@ -227,9 +188,7 @@ function getDigits(text) {
             H * 0.44
         );
 
-        groups.push(
-            distribute(points, PARTICLES_PER_DIGIT)
-        );
+        groups.push(distribute(points, PER_DIGIT));
 
         cursor += widths[i] + gap;
 
@@ -240,36 +199,28 @@ function getDigits(text) {
 }
 
 
-// ============================================
-// CREAR PUNTOS DEL RECTANGULO
-// ============================================
+// ==========================================
+// CREAR RECTANGULO DE PARTICULAS
+// ==========================================
 
 function getRectanglePoints(x, y, width, height, count) {
 
     const perimeter = 2 * (width + height);
-
     const points = [];
-
-    // Los puntos recorren los cuatro lados
-    // del rectángulo de manera uniforme.
 
     for (let i = 0; i < count; i++) {
 
-        let distance = i / count * perimeter;
+        let distance = (i / count) * perimeter;
 
         let px;
         let py;
 
         if (distance < width) {
 
-            // LADO SUPERIOR
-
             px = x + distance;
             py = y;
 
         } else if (distance < width + height) {
-
-            // LADO DERECHO
 
             distance -= width;
 
@@ -278,16 +229,12 @@ function getRectanglePoints(x, y, width, height, count) {
 
         } else if (distance < width * 2 + height) {
 
-            // LADO INFERIOR
-
             distance -= width + height;
 
             px = x + width - distance;
             py = y + height;
 
         } else {
-
-            // LADO IZQUIERDO
 
             distance -= width * 2 + height;
 
@@ -296,14 +243,9 @@ function getRectanglePoints(x, y, width, height, count) {
 
         }
 
-        // Pequeña variación para dar aspecto de estrellas.
-
         points.push({
-
-            x: px + (Math.random() - 0.5) * 1.5,
-
-            y: py + (Math.random() - 0.5) * 1.5
-
+            x: px,
+            y: py
         });
 
     }
@@ -313,9 +255,9 @@ function getRectanglePoints(x, y, width, height, count) {
 }
 
 
-// ============================================
-// SELECCIONAR PARTICULAS SIN PREFERIR UN DIGITO
-// ============================================
+// ==========================================
+// ELEGIR PARTICULAS ALEATORIAS
+// ==========================================
 
 function randomIndexes(total, amount) {
 
@@ -340,27 +282,24 @@ function randomIndexes(total, amount) {
 }
 
 
-// ============================================
-// MOTOR DE ANIMACION
-// ============================================
+// ==========================================
+// ANIMACION OPTIMIZADA
+// ==========================================
 
 function animate() {
 
     if (!running) {
-
         animationId = null;
         return;
-
     }
 
     ctx.clearRect(0, 0, W, H);
 
-    // DESTELLO DE LA EXPLOSION
+    // DESTELLO
 
     if (explosionTime > 0) {
 
-        const elapsed =
-            performance.now() - explosionTime;
+        const elapsed = performance.now() - explosionTime;
 
         if (elapsed < 600) {
 
@@ -387,7 +326,7 @@ function animate() {
 
     }
 
-    // AGRUPAR PARTICULAS PARA MEJOR RENDIMIENTO
+    // AGRUPAR PARTICULAS POR COLOR
 
     const batches = new Map();
 
@@ -408,20 +347,14 @@ function animate() {
             const dx = p.tx - p.x;
             const dy = p.ty - p.y;
 
-            p.vx = (
-                p.vx + dx * 0.07
-            ) * 0.72;
-
-            p.vy = (
-                p.vy + dy * 0.07
-            ) * 0.72;
+            p.vx = (p.vx + dx * 0.07) * 0.72;
+            p.vy = (p.vy + dy * 0.07) * 0.72;
 
             p.x += p.vx;
             p.y += p.vy;
 
-            p.alpha += (
-                p.alphaTarget - p.alpha
-            ) * 0.13;
+            p.alpha +=
+                (p.alphaTarget - p.alpha) * 0.13;
 
         }
 
@@ -446,13 +379,10 @@ function animate() {
 
     }
 
-    // DIBUJAR CADA GRUPO DE PARTICULAS
-
     for (const group of batches.values()) {
 
         ctx.globalAlpha = group.opacity;
         ctx.fillStyle = group.color;
-
         ctx.beginPath();
 
         for (const p of group.items) {
@@ -480,24 +410,19 @@ function animate() {
 }
 
 
-// ============================================
-// INICIAR MOTOR
-// ============================================
-
 function startAnimation() {
 
     if (running) return;
 
     running = true;
-
     animate();
 
 }
 
 
-// ============================================
-// EXPLOSION UNICA
-// ============================================
+// ==========================================
+// GRAN EXPLOSION
+// ==========================================
 
 function createExplosion() {
 
@@ -519,13 +444,10 @@ function createExplosion() {
 
     for (let digit = 0; digit < 4; digit++) {
 
-        for (let i = 0; i < PARTICLES_PER_DIGIT; i++) {
+        for (let i = 0; i < PER_DIGIT; i++) {
 
-            const angle =
-                Math.random() * Math.PI * 2;
-
-            const speed =
-                4 + Math.random() * 10;
+            const angle = Math.random() * Math.PI * 2;
+            const speed = 4 + Math.random() * 10;
 
             particles.push({
 
@@ -560,17 +482,16 @@ function createExplosion() {
 
     startAnimation();
 
-    statusText.textContent =
-        "✨ ¡UNA GRAN EXPLOSION DE LUZ! ✨";
+    statusText.textContent = "✨ ¡UNA GRAN EXPLOSION! ✨";
 
     setTimeout(form2026, 950);
 
 }
 
 
-// ============================================
+// ==========================================
 // FORMAR 2026
-// ============================================
+// ==========================================
 
 function form2026() {
 
@@ -580,8 +501,7 @@ function form2026() {
 
     particles.forEach(p => {
 
-        const target =
-            groups[p.digitIndex][p.slot];
+        const target = groups[p.digitIndex][p.slot];
 
         p.tx = target.x;
         p.ty = target.y;
@@ -603,47 +523,38 @@ function form2026() {
 }
 
 
-// ============================================
+// ==========================================
 // DESINTEGRAR EL 6
-// ============================================
+// ==========================================
 
 function changeSix() {
-
-    mode = "gather";
 
     particles.forEach(p => {
 
         if (p.digitIndex === 3) {
 
-            const angle =
-                Math.random() * Math.PI * 2;
-
-            const distance =
-                40 + Math.random() * 100;
+            const angle = Math.random() * Math.PI * 2;
+            const distance = 40 + Math.random() * 100;
 
             p.tx = p.x + Math.cos(angle) * distance;
             p.ty = p.y + Math.sin(angle) * distance;
 
             p.alphaTarget = 0;
 
-            p.vx = 0;
-            p.vy = 0;
-
         }
 
     });
 
-    statusText.textContent =
-        "✨ UN NUEVO AÑO COMIENZA ✨";
+    statusText.textContent = "✨ UN NUEVO AÑO COMIENZA ✨";
 
     setTimeout(form2027, 650);
 
 }
 
 
-// ============================================
+// ==========================================
 // FORMAR 2027
-// ============================================
+// ==========================================
 
 function form2027() {
 
@@ -679,58 +590,50 @@ function form2027() {
 }
 
 
-// ============================================
-// LAS PARTICULAS FORMAN EL RECTANGULO
-// ============================================
+// ==========================================
+// PARTICULAS FORMAN EL MARCO RECTANGULAR
+// ==========================================
 
 function formRectangle() {
 
-    // Obtener la posición real de la tarjeta
-    // aunque todavía esté invisible.
+    // Medir la tarjeta oculta.
+    // visibility:hidden conserva sus dimensiones.
 
     const sceneRect = scene.getBoundingClientRect();
-
     const cardRect = finalMessage.getBoundingClientRect();
-
-    // Colocar las partículas alrededor de la tarjeta.
 
     const padding = 9;
 
     const x = cardRect.left - sceneRect.left - padding;
-
     const y = cardRect.top - sceneRect.top - padding;
 
     const width = cardRect.width + padding * 2;
-
     const height = cardRect.height + padding * 2;
-
-    // Crear los puntos del marco.
 
     const frameTargets = getRectanglePoints(
         x,
         y,
         width,
         height,
-        FRAME_PARTICLES
+        FRAME_COUNT
     );
 
-    // Seleccionar partículas mezcladas de todo el 2027.
+    // Seleccionar partículas de todas las cifras.
 
     const selected = randomIndexes(
         particles.length,
-        FRAME_PARTICLES
+        FRAME_COUNT
     );
 
     const selectedSet = new Set(selected);
 
     mode = "gather";
 
-    // PARTICULAS QUE FORMARAN EL MARCO
+    // REUNIR PARTICULAS EN EL RECTANGULO
 
     selected.forEach((particleIndex, i) => {
 
         const p = particles[particleIndex];
-
         const target = frameTargets[i];
 
         p.tx = target.x;
@@ -742,59 +645,59 @@ function formRectangle() {
         p.alpha = 1;
         p.alphaTarget = 1;
 
-        p.radius = 1.5;
-
+        p.radius = 1.7;
         p.isFrame = true;
-
-        p.digitIndex = -1;
-
         p.color = i % 4 === 0
             ? "#fff1bd"
             : "#f5cf7b";
 
     });
 
-
-    // LAS DEMAS PARTICULAS SE DISPERSAN Y DESAPARECEN
+    // LAS DEMAS PARTICULAS SE DISPERSAN
 
     particles.forEach((p, index) => {
 
         if (selectedSet.has(index)) return;
 
-        const angle =
-            Math.random() * Math.PI * 2;
-
-        const distance =
-            35 + Math.random() * 130;
+        const angle = Math.random() * Math.PI * 2;
+        const distance = 50 + Math.random() * 130;
 
         p.tx = p.x + Math.cos(angle) * distance;
         p.ty = p.y + Math.sin(angle) * distance;
 
         p.alphaTarget = 0;
 
-        p.vx = 0;
-        p.vy = 0;
-
     });
 
     statusText.textContent =
         "✨ LAS ESTRELLAS ESTAN FORMANDO TU REGALO ✨";
 
-
-    // ESPERAR A QUE SE CIERRE EL MARCO
-
-    setTimeout(showFinalMessage, 1450);
+    setTimeout(showFinalMessage, 1700);
 
 }
 
 
-// ============================================
+// ==========================================
 // MOSTRAR MENSAJE PREDETERMINADO
-// ============================================
+// ==========================================
 
 function showFinalMessage() {
 
-    // Aparece la tarjeta con su dedicatoria normal.
+    // Ajustar las partículas del marco a sus
+    // posiciones exactas para dejar un rectángulo nítido.
+
+    particles = particles.filter(p => p.isFrame);
+
+    particles.forEach(p => {
+
+        p.x = p.tx;
+        p.y = p.ty;
+
+        p.alpha = 1;
+
+    });
+
+    // Mostrar dedicatoria HTML.
 
     finalMessage.classList.add("visible");
 
@@ -803,85 +706,53 @@ function showFinalMessage() {
     statusText.textContent =
         "❤️ PARA MI NIÑA HERMOSA ❤️";
 
-
-    // Conservar solamente las partículas del rectángulo.
-
-    particles = particles.filter(p => p.isFrame);
-
-    // Redibujar y congelar el marco ya formado.
+    // Detener animación y conservar el marco estático.
 
     running = false;
 
     if (animationId !== null) {
-
         cancelAnimationFrame(animationId);
-
         animationId = null;
-
     }
-
-    // Dibujar la última posición sin iniciar
-    // otro ciclo de animación.
 
     renderFinalFrame();
 
 }
 
 
-// ============================================
-// DIBUJAR EL MARCO FINAL ESTATICO
-// ============================================
+// ==========================================
+// DIBUJAR MARCO FINAL
+// ==========================================
 
 function renderFinalFrame() {
 
     ctx.clearRect(0, 0, W, H);
 
-    const batches = new Map();
+    ctx.fillStyle = "#f5cf7b";
+    ctx.beginPath();
 
     for (const p of particles) {
 
-        const key = p.color;
+        ctx.moveTo(p.x + p.radius, p.y);
 
-        if (!batches.has(key)) {
-
-            batches.set(key, []);
-
-        }
-
-        batches.get(key).push(p);
-
-    }
-
-    for (const [color, group] of batches) {
-
-        ctx.fillStyle = color;
-
-        ctx.beginPath();
-
-        for (const p of group) {
-
-            ctx.moveTo(p.x + p.radius, p.y);
-
-            ctx.arc(
-                p.x,
-                p.y,
-                p.radius,
-                0,
-                Math.PI * 2
-            );
-
-        }
-
-        ctx.fill();
+        ctx.arc(
+            p.x,
+            p.y,
+            p.radius,
+            0,
+            Math.PI * 2
+        );
 
     }
+
+    ctx.fill();
 
 }
 
 
-// ============================================
-// INICIAR TODO AL PULSAR EL COHETE
-// ============================================
+// ==========================================
+// INICIAR SECUENCIA COMPLETA
+// ==========================================
 
 function startSequence() {
 
@@ -891,30 +762,24 @@ function startSequence() {
 
     rocket.disabled = true;
 
-    // MUSICA PERSONAL: SE INICIA CON EL CLIC.
+    // TU MUSICA EMPIEZA AL TOCAR EL COHETE.
 
     startMusic();
-
-    // DESPEGUE
 
     scene.classList.add("launching");
 
     statusText.textContent =
         "🚀 ¡EL COHETE ESTA DESPEGANDO!";
 
-    // EXPLOSION
-
     setTimeout(createExplosion, 1050);
 
 }
 
 
-// ============================================
+// ==========================================
 // UNICO COHETE FUNCIONAL
-// ============================================
+// ==========================================
 
 rocket.addEventListener("click", startSequence);
 
-console.log(
-    "Mi Regalo 2027: secuencia de tarjeta preparada ❤️"
-);
+console.log("❤️ Mi Regalo 2027 preparado.");

@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#080d19">
 
-    <title>Mi niña hermosa ❤️</title>
+    <title>Para mi niña hermosa ❤️</title>
 
-    <link rel="stylesheet" href="style.css?v=7">
+    <link rel="stylesheet" href="style.css?v=9">
 </head>
 
 <body>
@@ -36,45 +36,39 @@
         <div class="shooting-star"></div>
         <div class="sky-cloud cloud-one"></div>
         <div class="sky-cloud cloud-two"></div>
-        <div class="constellation">✦ · · ✦ · · ✧</div>
 
-        <!-- CIUDAD CON MÁS EDIFICIOS -->
+        <!-- CIUDAD -->
         <div class="city">
             <i></i><i></i><i></i><i></i><i></i><i></i>
             <i></i><i></i><i></i><i></i><i></i><i></i>
             <i></i><i></i><i></i><i></i><i></i><i></i>
         </div>
 
-        <div class="launch-platform"></div>
-
-        <!-- CAJA DECORATIVA IZQUIERDA -->
-        <div class="decor-crate crate-left" aria-hidden="true">
+        <!-- CAJAS DECORATIVAS -->
+        <div class="decor-crate crate-left">
             <span class="crate-label">FUEGOS</span>
             <span class="mini-rocket mini-one"></span>
             <span class="mini-rocket mini-two"></span>
             <span class="mini-rocket mini-three"></span>
-            <span class="crate-spark spark-one">✦</span>
-            <span class="crate-spark spark-two">✧</span>
-            <span class="ribbon"></span>
+            <span class="crate-spark">✦</span>
         </div>
 
-        <!-- CAJA DECORATIVA DERECHA -->
-        <div class="decor-crate crate-right" aria-hidden="true">
+        <div class="decor-crate crate-right">
             <span class="crate-label">CELEBRACIÓN</span>
             <span class="mini-rocket mini-one"></span>
             <span class="mini-rocket mini-two"></span>
             <span class="mini-rocket mini-three"></span>
-            <span class="crate-spark spark-one">✦</span>
-            <span class="crate-spark spark-two">✧</span>
-            <span class="ribbon"></span>
+            <span class="crate-spark">✧</span>
         </div>
+
+        <div class="launch-platform"></div>
 
         <!-- ÚNICO COHETE FUNCIONAL -->
         <button
             type="button"
             class="rocket-stage"
             id="rocketButton"
-            aria-label="Tocar cohete para comenzar la sorpresa">
+            aria-label="Pulsa para iniciar la sorpresa">
 
             <div class="rocket-smoke"></div>
 
@@ -91,20 +85,51 @@
         <!-- PARTICULAS -->
         <canvas id="particleCanvas"></canvas>
 
+        <!-- MENSAJE PREDETERMINADO -->
+        <div class="final-message" id="finalMessage">
+
+            <div class="final-label">
+                ✦ UN MENSAJE SOLO PARA TI ✦
+            </div>
+
+            <h2>Mi niña hermosa</h2>
+
+            <p>
+                Que este 2027 te regale razones infinitas para sonreír,
+                sueños que se hagan realidad y momentos que se queden
+                para siempre en tu corazón.
+            </p>
+
+            <p>
+                Gracias por ser esa personita tan especial que ilumina
+                mis días. Deseo que cada paso que des te acerque a todo
+                lo bonito que mereces.
+            </p>
+
+            <p>
+                No sé qué sorpresas traerá el futuro, pero me hace
+                mucha ilusión imaginar momentos bonitos a tu lado.
+            </p>
+
+            <div class="final-signature">
+                Con todo mi cariño ❤️
+            </div>
+
+        </div>
+
         <div class="scene-status" id="sceneStatus">
             🚀 TOCA EL COHETE PARA COMENZAR
         </div>
 
     </section>
 
-    <!-- TU PROPIA CANCIÓN -->
-<audio
-    id="backgroundMusic"
-    src="./musica.mp3"
-    autoplay
-    preload="auto"
-    loop>
-</audio>
+    <!-- TU MÚSICA PERSONAL -->
+    <audio
+        id="backgroundMusic"
+        src="./musica.mp3"
+        preload="auto"
+        loop>
+    </audio>
 
     <footer>
         HECHO CON AMOR PARA MI NIÑA HERMOSA ❤️
@@ -112,7 +137,7 @@
 
 </main>
 
-<script src="script.js?v=7"></script>
+<script src="script.js?v=9"></script>
 
 </body>
 </html>

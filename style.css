@@ -1,7 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,700;1,800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
 
-
-/* CONFIGURACIÓN GENERAL */
 
 * {
     margin: 0;
@@ -12,7 +10,6 @@
 :root {
     --gold: #f5cf7b;
     --light-gold: #fff0c0;
-    --pink: #ff9eb8;
 }
 
 body {
@@ -32,7 +29,7 @@ body {
 }
 
 .container {
-    width: min(1050px, 92%);
+    width: min(1150px, 94%);
     margin: auto;
 }
 
@@ -41,11 +38,10 @@ body {
 
 .header {
     display: flex;
-
     justify-content: space-between;
     align-items: center;
 
-    height: 65px;
+    height: 68px;
 
     border-bottom: 1px solid #ffffff18;
 }
@@ -53,10 +49,8 @@ body {
 .brand {
     color: #e9edf5;
 
-    font-size: 11px;
-
+    font-size: 12px;
     font-weight: 800;
-
     letter-spacing: 2px;
 }
 
@@ -66,15 +60,11 @@ body {
 
 .status {
     display: flex;
-
     align-items: center;
-
     gap: 9px;
 
     font-size: 9px;
-
     color: #a4afc0;
-
     letter-spacing: 1.5px;
 }
 
@@ -95,25 +85,23 @@ body {
 .introduction {
     text-align: center;
 
-    padding: 38px 10px 25px;
+    padding: 40px 10px 28px;
 }
 
 .introduction p {
     color: var(--gold);
 
-    font-size: 9px;
-
+    font-size: 10px;
     font-weight: 700;
-
     letter-spacing: 3px;
 }
 
 .introduction h1 {
-    margin: 14px 0;
+    margin: 15px 0;
 
     font-family: 'Playfair Display', serif;
 
-    font-size: clamp(30px, 6vw, 55px);
+    font-size: clamp(34px, 6vw, 62px);
 
     color: #fff6e9;
 }
@@ -123,7 +111,7 @@ body {
 }
 
 .introduction h3 {
-    font-size: 13px;
+    font-size: 14px;
 
     font-weight: 400;
 
@@ -138,25 +126,25 @@ body {
 
     width: 100%;
 
-    height: 480px;
+    height: 640px;
 
     overflow: hidden;
 
     border: 1px solid #ffffff20;
 
-    border-radius: 13px;
+    border-radius: 16px;
 
     background:
         linear-gradient(
             180deg,
-            #0a1428 0%,
-            #172a43 65%,
+            #091426 0%,
+            #142943 65%,
             #26394b 100%
         );
 
     box-shadow:
-        0 25px 70px #0008,
-        inset 0 0 90px #0005;
+        0 25px 80px #0009,
+        inset 0 0 100px #0005;
 }
 
 
@@ -164,46 +152,25 @@ body {
 
 .stars {
     position: absolute;
-
     inset: 0;
 
     background-image:
 
-        radial-gradient(
-            1px 1px at 10% 15%,
-            white,
-            transparent
-        ),
+        radial-gradient(1px 1px at 10% 15%, white, transparent),
 
-        radial-gradient(
-            2px 2px at 24% 30%,
-            #ffe2a0,
-            transparent
-        ),
+        radial-gradient(2px 2px at 24% 30%, #ffe2a0, transparent),
 
-        radial-gradient(
-            1px 1px at 45% 12%,
-            white,
-            transparent
-        ),
+        radial-gradient(1px 1px at 45% 12%, white, transparent),
 
-        radial-gradient(
-            1px 1px at 70% 20%,
-            white,
-            transparent
-        ),
+        radial-gradient(1px 1px at 70% 20%, white, transparent),
 
-        radial-gradient(
-            2px 2px at 87% 16%,
-            white,
-            transparent
-        ),
+        radial-gradient(2px 2px at 87% 16%, white, transparent),
 
-        radial-gradient(
-            1px 1px at 95% 42%,
-            white,
-            transparent
-        );
+        radial-gradient(1px 1px at 95% 42%, white, transparent),
+
+        radial-gradient(1px 1px at 32% 70%, white, transparent),
+
+        radial-gradient(2px 2px at 75% 65%, #f5cf7b, transparent);
 
     opacity: 0.9;
 }
@@ -214,17 +181,17 @@ body {
 .moon {
     position: absolute;
 
-    width: 34px;
-    height: 34px;
+    width: 42px;
+    height: 42px;
 
-    top: 12%;
-    right: 14%;
+    top: 10%;
+    right: 13%;
 
     border-radius: 50%;
 
     background: #fff0c6;
 
-    box-shadow: 0 0 35px #ffe6a766;
+    box-shadow: 0 0 40px #ffe6a766;
 }
 
 
@@ -233,10 +200,10 @@ body {
 .shooting-star {
     position: absolute;
 
-    width: 80px;
+    width: 100px;
     height: 2px;
 
-    top: 30%;
+    top: 28%;
     right: 20%;
 
     transform: rotate(-35deg);
@@ -261,18 +228,15 @@ body {
     position: absolute;
 
     bottom: 0;
-
     left: 0;
     right: 0;
 
-    height: 70px;
+    height: 85px;
 
     background: #0b1522;
 
     display: flex;
-
     align-items: flex-end;
-
     justify-content: space-around;
 
     padding: 0 2%;
@@ -282,11 +246,9 @@ body {
     content: "";
 
     position: absolute;
-
     bottom: 0;
 
     width: 100%;
-
     height: 5px;
 
     background: linear-gradient(
@@ -299,8 +261,7 @@ body {
 
 .city i {
     width: 7%;
-
-    height: 36px;
+    height: 43px;
 
     background: #111f2e;
 
@@ -310,15 +271,15 @@ body {
 }
 
 .city i:nth-child(2n) {
-    height: 53px;
+    height: 67px;
 }
 
 .city i:nth-child(3n) {
-    height: 43px;
+    height: 52px;
 }
 
 .city i:nth-child(4n) {
-    height: 25px;
+    height: 33px;
 }
 
 .city i::after {
@@ -326,12 +287,12 @@ body {
 
     position: absolute;
 
-    inset: 8px 5px;
+    inset: 9px 5px;
 
     background: repeating-linear-gradient(
         0deg,
         #e7c47788 0 2px,
-        transparent 2px 9px
+        transparent 2px 10px
     );
 }
 
@@ -344,25 +305,23 @@ body {
     z-index: 2;
 
     bottom: 5px;
-
     left: 50%;
 
     transform: translateX(-50%);
 
-    width: 90px;
-
-    height: 9px;
+    width: 110px;
+    height: 11px;
 
     border-radius: 50%;
 
     background: var(--gold);
 
     box-shadow:
-        0 0 25px 12px #f7b84a55;
+        0 0 30px 14px #f7b84a66;
 }
 
 
-/* COHETE CLICABLE */
+/* COHETE */
 
 .rocket-stage {
     position: absolute;
@@ -370,58 +329,52 @@ body {
     z-index: 5;
 
     left: 50%;
-
-    bottom: 37px;
+    bottom: 42px;
 
     transform: translateX(-50%);
 
-    width: 85px;
-
-    height: 180px;
+    width: 105px;
+    height: 205px;
 
     padding: 0;
 
     border: 0;
 
-    outline-offset: 8px;
+    background: transparent;
 
     cursor: pointer;
-
-    background: transparent;
 
     -webkit-tap-highlight-color: transparent;
 }
 
-.rocket-stage:focus-visible {
-    outline: 2px solid var(--gold);
-    border-radius: 30px;
+.rocket-stage:disabled {
+    cursor: default;
 }
 
-
-/* CUERPO DEL COHETE */
+.rocket-stage:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 8px;
+    border-radius: 30px;
+}
 
 .rocket {
     position: absolute;
 
-    top: 12px;
+    top: 10px;
+    left: 33px;
 
-    left: 25px;
-
-    width: 35px;
-
-    height: 115px;
+    width: 40px;
+    height: 130px;
 }
 
 .rocket-body {
     position: absolute;
 
     left: 2px;
+    top: 26px;
 
-    top: 23px;
-
-    width: 31px;
-
-    height: 87px;
+    width: 36px;
+    height: 99px;
 
     border-radius: 50% 50% 25% 25%;
 
@@ -443,9 +396,8 @@ body {
     top: 0;
     left: 2px;
 
-    width: 31px;
-
-    height: 36px;
+    width: 36px;
+    height: 42px;
 
     clip-path: polygon(
         50% 0,
@@ -466,11 +418,11 @@ body {
 
     z-index: 3;
 
-    top: 48px;
-    left: 11px;
+    top: 53px;
+    left: 13px;
 
-    width: 14px;
-    height: 14px;
+    width: 15px;
+    height: 15px;
 
     border-radius: 50%;
 
@@ -478,7 +430,7 @@ body {
 
     border: 3px solid #e7c57c;
 
-    box-shadow: 0 0 9px #a8d9ff;
+    box-shadow: 0 0 12px #a8d9ff;
 }
 
 
@@ -491,15 +443,14 @@ body {
 
     bottom: 0;
 
-    width: 16px;
-
-    height: 32px;
+    width: 19px;
+    height: 38px;
 
     background: #d45c55;
 }
 
 .rocket-fin.left {
-    left: -10px;
+    left: -12px;
 
     clip-path: polygon(
         100% 0,
@@ -510,7 +461,7 @@ body {
 }
 
 .rocket-fin.right {
-    right: -10px;
+    right: -12px;
 
     clip-path: polygon(
         0 0,
@@ -521,18 +472,16 @@ body {
 }
 
 
-/* LLAMA DEL COHETE */
+/* LLAMA */
 
 .rocket-flame {
     position: absolute;
 
-    top: 119px;
+    top: 133px;
+    left: 13px;
 
-    left: 12px;
-
-    width: 13px;
-
-    height: 42px;
+    width: 15px;
+    height: 51px;
 
     border-radius: 50%;
 
@@ -557,12 +506,10 @@ body {
     position: absolute;
 
     bottom: 0;
+    left: 0;
 
-    left: 5px;
-
-    width: 75px;
-
-    height: 45px;
+    width: 100px;
+    height: 60px;
 
     background: radial-gradient(
         ellipse,
@@ -570,7 +517,7 @@ body {
         transparent 70%
     );
 
-    filter: blur(8px);
+    filter: blur(10px);
 }
 
 
@@ -578,15 +525,14 @@ body {
 
 .launch-scene.launching .rocket-stage {
 
-    animation:
-        rocketLaunch 1.45s
+    animation: rocketLaunch 1.5s
         cubic-bezier(.15,.65,.3,1)
         forwards;
 
 }
 
 
-/* CANVAS DE PARTÍCULAS */
+/* PARTÍCULAS */
 
 #particleCanvas {
     position: absolute;
@@ -602,93 +548,42 @@ body {
 }
 
 
-/* INDICACIÓN INFERIOR */
+/* MENSAJE INFERIOR */
 
 .scene-status {
     position: absolute;
 
     z-index: 8;
 
+    bottom: 16px;
+
     left: 0;
     right: 0;
 
-    bottom: 15px;
-
     text-align: center;
 
-    font-size: 9px;
+    font-size: 10px;
 
     letter-spacing: 2px;
 
     color: #f1d18f;
 
-    pointer-events: none;
-
     text-shadow: 0 2px 8px black;
-}
 
-
-/* MÚSICA */
-
-.music-controls {
-    text-align: center;
-
-    padding: 24px 10px;
-}
-
-#musicButton {
-    display: inline-flex;
-
-    align-items: center;
-
-    gap: 10px;
-
-    padding: 13px 23px;
-
-    border-radius: 30px;
-
-    border: 1px solid #d8b66d66;
-
-    background: #ffffff09;
-
-    color: #f5d28e;
-
-    font-weight: 700;
-
-    cursor: pointer;
-
-    transition: 0.3s;
-}
-
-#musicButton:hover {
-    background: #d8b66d22;
-
-    transform: translateY(-2px);
-}
-
-#musicIcon {
-    font-size: 18px;
-}
-
-.music-controls p {
-    margin-top: 11px;
-
-    color: #8d9bb0;
-
-    font-size: 10px;
+    pointer-events: none;
 }
 
 
 /* PIE DE PÁGINA */
 
 footer {
-    padding: 20px 5px 28px;
+    padding: 30px 5px;
 
     text-align: center;
 
     color: #7d8ba0;
 
-    font-size: 8px;
+    font-size: 9px;
 
     letter-spacing: 2px;
 }
@@ -705,52 +600,36 @@ footer span {
 @keyframes flame {
 
     to {
-        transform: scaleX(0.7);
-
-        opacity: 0.6;
+        transform: scaleX(.7);
+        opacity: .65;
     }
 
 }
-
 
 @keyframes rocketLaunch {
 
     0% {
-        transform:
-            translateX(-50%)
-            translateY(0)
-            scale(1);
-
+        transform: translateX(-50%) translateY(0) scale(1);
         opacity: 1;
     }
 
-    55% {
-        transform:
-            translateX(-50%)
-            translateY(-230px)
-            scale(0.7);
-
+    60% {
+        transform: translateX(-50%) translateY(-330px) scale(.7);
         opacity: 1;
     }
 
     100% {
-        transform:
-            translateX(-50%)
-            translateY(-550px)
-            scale(0.2);
-
+        transform: translateX(-50%) translateY(-760px) scale(.2);
         opacity: 0;
     }
 
 }
-
 
 @keyframes shooting {
 
     0% {
         opacity: 0;
-
-        transform: translate(0, 0) rotate(-35deg);
+        transform: translate(0,0) rotate(-35deg);
     }
 
     20% {
@@ -759,10 +638,7 @@ footer span {
 
     100% {
         opacity: 0;
-
-        transform:
-            translate(-150px, 80px)
-            rotate(-35deg);
+        transform: translate(-170px,100px) rotate(-35deg);
     }
 
 }
@@ -772,26 +648,45 @@ footer span {
 
 @media (max-width: 600px) {
 
+    .container {
+        width: 94%;
+    }
+
     .header {
-        height: 55px;
+        height: 57px;
     }
 
     .status {
         font-size: 7px;
-
         letter-spacing: 1px;
     }
 
     .introduction {
-        padding-top: 30px;
+        padding: 32px 5px 25px;
+    }
+
+    .introduction h3 {
+        font-size: 12px;
     }
 
     .launch-scene {
-        height: 480px;
+        height: 570px;
     }
 
-    .music-controls button {
-        font-size: 12px;
+    .rocket-stage {
+        bottom: 42px;
+    }
+
+}
+
+
+/* ACCESIBILIDAD */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .rocket-flame,
+    .shooting-star {
+        animation-duration: 0.5s;
     }
 
 }
